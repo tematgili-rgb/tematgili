@@ -336,7 +336,20 @@ export async function getActivePackages(): Promise<Package[]> {
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
-  return getBySlugOrId<Package>(COLLECTIONS.packages, slug)
+  const pkg = await withTimeout(getBySlugOrId<Package>(COLLECTIONS.packages, slug)).catch((err) => {
+    console.error('[db] package SDK lookup failed, trying Firestore REST', err)
+    return null
+  })
+  if (pkg) return pkg
+  let decoded = slug.trim()
+  try { decoded = decodeURIComponent(decoded) } catch {}
+  const norm = (v: string) => v.trim().toLowerCase()
+  const packages = await fetchCollectionRest<Package>(COLLECTIONS.packages)
+  return (
+    packages.find(
+      (item) => norm(String(item.slug || '')) === norm(decoded) || norm(item.id) === norm(decoded)
+    ) || null
+  )
 }
 
 export async function getActiveCategories(): Promise<Category[]> {
