@@ -6,6 +6,7 @@ import EventTypesSection from '@/components/home/EventTypesSection'
 import ProductsShowcase from '@/components/home/ProductsShowcase'
 import PackagesPreviewSection from '@/components/home/PackagesPreviewSection'
 import GalleryStrip from '@/components/home/GalleryStrip'
+import HomeHighlightsSection from '@/components/home/HomeHighlightsSection'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import FinalCTASection from '@/components/home/FinalCTASection'
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/constants'
@@ -33,25 +34,28 @@ export default function HomePage() {
         <div className="order-1">
           <HeroSection />
         </div>
-        <div className="order-4">
+        <div className="order-5">
           <EventTypesSection />
         </div>
-        <div className="order-3">
+        <div className="order-4">
           <ProductsShowcase />
         </div>
-        <div className="order-5">
+        <div className="order-6">
           <PackagesPreviewSection />
         </div>
         <div className="order-2">
+          <HomeHighlightsSection />
+        </div>
+        <div className="order-3">
           <GalleryStrip />
         </div>
-        <div className="order-6">
+        <div className="order-7">
           <TestimonialsSection />
         </div>
-        <div className="order-7">
+        <div className="order-8">
           <ContactFormSection />
         </div>
-        <div className="order-8">
+        <div className="order-9">
           <FinalCTASection />
         </div>
       </div>

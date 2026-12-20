@@ -61,7 +61,7 @@ const jsonLd = {
   url: SITE_URL,
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+972-50-000-0000',
+    telephone: '+972-52-479-6726',
     contactType: 'customer service',
     availableLanguage: ['Hebrew'],
   },
