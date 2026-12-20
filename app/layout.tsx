@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description:
     'מוצרי מיתוג מודפסים בהתאמה אישית: חוברות צביעה, עטיפות שוקולד, קופסאות פופקורן, כובעי מסיבה ועוד',
   manifest: '/manifest.json',
+  verification: { google: 'ehiKvLvu37uY9OkFVli2atAAI-lO87nbvXVUI1m1EH8' },
   openGraph: {
     title: 'תמתגילי — מיתוג לאירועים ומתנות',
     description:
