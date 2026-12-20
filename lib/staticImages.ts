@@ -13,6 +13,27 @@ const STATIC_GALLERY: SiteImage[] = Array.from({ length: 26 }, (_, i) => {
   } as SiteImage
 })
 
+STATIC_GALLERY.push(
+  {
+    id: 'static-gallery-pringles-shaker',
+    category: 'gallery',
+    name: 'פרינגלס שייקר ממותג',
+    imageUrl: '/gallery/pringles-shaker.jpg',
+    isActive: true,
+    sortOrder: 26,
+    createdAt: new Date(),
+  } as SiteImage,
+  {
+    id: 'static-gallery-pringles-regular',
+    category: 'gallery',
+    name: 'פרינגלס רגיל ממותג',
+    imageUrl: '/gallery/pringles-regular.jpg',
+    isActive: true,
+    sortOrder: 27,
+    createdAt: new Date(),
+  } as SiteImage,
+)
+
 const STATIC_LOGO: SiteImage[] = [
   {
     id: 'static-logo-main',
