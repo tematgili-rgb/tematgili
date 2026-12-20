@@ -65,6 +65,74 @@ function ensureFirebase(): Firestore {
   return db
 }
 
+// Public Firestore REST fallback. The deployed server SDK query can return
+// empty when Firebase env/config is unavailable in Vercel, while these
+// collections are intentionally public-read. No secrets are involved.
+const FIRESTORE_REST_BASE =
+  'https://firestore.googleapis.com/v1/projects/tematgili-69d5f/databases/(default)/documents'
+
+function parseFirestoreValue(value: any): any {
+  if (!value || typeof value !== 'object') return null
+  if ('stringValue' in value) return value.stringValue
+  if ('booleanValue' in value) return value.booleanValue
+  if ('integerValue' in value) return Number(value.integerValue)
+  if ('doubleValue' in value) return Number(value.doubleValue)
+  if ('timestampValue' in value) return new Date(value.timestampValue)
+  if ('nullValue' in value) return null
+  if ('arrayValue' in value) {
+    return (value.arrayValue.values || []).map(parseFirestoreValue)
+  }
+  if ('mapValue' in value) {
+    return parseFirestoreFields(value.mapValue.fields || {})
+  }
+  if ('referenceValue' in value) return value.referenceValue
+  if ('geoPointValue' in value) return value.geoPointValue
+  if ('bytesValue' in value) return value.bytesValue
+  return null
+}
+
+function parseFirestoreFields(fields: Record<string, any>): Record<string, any> {
+  return Object.fromEntries(
+    Object.entries(fields).map(([key, value]) => [key, parseFirestoreValue(value)])
+  )
+}
+
+async function fetchCollectionRest<T extends { id: string }>(name: string): Promise<T[]> {
+  const res = await fetch(`${FIRESTORE_REST_BASE}/${name}?pageSize=100`, {
+    cache: 'no-store',
+  })
+  if (!res.ok) throw new Error(`Firestore REST ${name} failed: ${res.status}`)
+  const json: any = await res.json()
+  return (json.documents || []).map((document: any) => ({
+    id: String(document.name || '').split('/').pop(),
+    ...parseFirestoreFields(document.fields || {}),
+  })) as T[]
+}
+
+function withTimeout<T>(promise: Promise<T>, ms = 6000): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error('Firestore SDK timeout')), ms)),
+  ])
+}
+
+async function withRestFallback<T extends { id: string; isActive?: boolean; sortOrder?: number }>(
+  name: string,
+  sdkLoad: () => Promise<T[]>
+): Promise<T[]> {
+  try {
+    const items = await withTimeout(sdkLoad())
+    if (items.length) return items
+    console.error(`[db] ${name} SDK returned empty, trying Firestore REST`)
+  } catch (err) {
+    console.error(`[db] ${name} SDK failed, trying Firestore REST`, err)
+  }
+  const items = await fetchCollectionRest<T>(name)
+  return items
+    .filter((item) => item.isActive === true)
+    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+}
+
 export interface Filter {
   field: string
   op: WhereFilterOp
@@ -177,10 +245,12 @@ export async function updateLeadStatus(id: string, status: Lead['status']): Prom
 }
 
 export async function getActiveProducts(): Promise<Product[]> {
-  return queryDocuments<Product>(
-    COLLECTIONS.products,
-    [{ field: 'isActive', op: '==', value: true }],
-    'sortOrder'
+  return withRestFallback<Product>(COLLECTIONS.products, () =>
+    queryDocuments<Product>(
+      COLLECTIONS.products,
+      [{ field: 'isActive', op: '==', value: true }],
+      'sortOrder'
+    )
   )
 }
 
@@ -196,7 +266,20 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  return getBySlugOrId<Product>(COLLECTIONS.products, slug)
+  const product = await withTimeout(getBySlugOrId<Product>(COLLECTIONS.products, slug)).catch((err) => {
+    console.error('[db] product SDK lookup failed, trying Firestore REST', err)
+    return null
+  })
+  if (product) return product
+  let decoded = slug.trim()
+  try { decoded = decodeURIComponent(decoded) } catch {}
+  const norm = (v: string) => v.trim().toLowerCase()
+  const products = await fetchCollectionRest<Product>(COLLECTIONS.products)
+  return (
+    products.find(
+      (item) => norm(String(item.slug || '')) === norm(decoded) || norm(item.id) === norm(decoded)
+    ) || null
+  )
 }
 
 export async function getProductsByCategory(cat: ProductCategoryId): Promise<Product[]> {
@@ -243,10 +326,12 @@ export async function getImagesByCategory(
 }
 
 export async function getActivePackages(): Promise<Package[]> {
-  return queryDocuments<Package>(
-    COLLECTIONS.packages,
-    [{ field: 'isActive', op: '==', value: true }],
-    'sortOrder'
+  return withRestFallback<Package>(COLLECTIONS.packages, () =>
+    queryDocuments<Package>(
+      COLLECTIONS.packages,
+      [{ field: 'isActive', op: '==', value: true }],
+      'sortOrder'
+    )
   )
 }
 
