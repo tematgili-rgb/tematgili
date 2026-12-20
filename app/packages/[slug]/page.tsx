@@ -12,7 +12,8 @@ import type { Product } from '@/lib/types'
 async function fetchPackage(slug: string) {
   try {
     return await getPackageBySlug(slug)
-  } catch {
+  } catch (err) {
+    console.error('[package] failed to load package', slug, err)
     return null
   }
 }
@@ -88,9 +89,11 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
             )}
 
             <div className="pb-4 border-b border-primary-soft">
-              <span className="text-3xl font-black text-accent">
-                החל מ-₪{pkg.startingPrice}
-              </span>
+              {pkg.startingPrice > 0 ? (
+                <span className="text-3xl font-black text-accent">החל מ-₪{pkg.startingPrice}</span>
+              ) : (
+                <WhatsAppButton source="package_page" label="בניית מארז לפי תקציב בוואטסאפ" message={waMessage} className="h-12 text-base" />
+              )}
             </div>
 
             {includedProducts.length > 0 && (

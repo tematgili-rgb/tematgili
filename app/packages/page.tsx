@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
@@ -5,10 +6,12 @@ import { Check } from 'lucide-react'
 import Breadcrumbs from '@/components/common/Breadcrumbs'
 import { Button } from '@/components/ui/button'
 import LeadFormInline from '@/components/forms/LeadFormInline'
+import WhatsAppButton from '@/components/common/WhatsAppButton'
 import { getActivePackages } from '@/lib/db'
 import type { Package } from '@/lib/types'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/packages' },
   title: 'חבילות לאירועים — תמתגילי',
   description: 'חבילות מיתוג מוכנות לימי הולדת, חתונות, אירועי חברה ועוד.',
 }
@@ -17,7 +20,8 @@ export default async function PackagesPage() {
   let packages: Package[] = []
   try {
     packages = await getActivePackages()
-  } catch {
+  } catch (err) {
+    console.error('[packages] failed to load packages', err)
     packages = []
   }
 
@@ -67,9 +71,11 @@ export default async function PackagesPage() {
                     </p>
                   )}
                   <div className="flex items-center justify-between pt-4 border-t border-primary-soft">
-                    <span className="text-lg font-bold text-accent">
-                      החל מ-₪{pkg.startingPrice}
-                    </span>
+                    {pkg.startingPrice > 0 ? (
+                      <span className="text-lg font-bold text-accent">החל מ-₪{pkg.startingPrice}</span>
+                    ) : (
+                      <WhatsAppButton source="packages_page" label="בניית מארז לפי תקציב בוואטסאפ" message={`היי! אני מתעניין/ת ב${pkg.name}. אשמח לבנות מארז לפי תקציב.`} />
+                    )}
                   </div>
                   <Button asChild className="w-full bg-accent text-white hover:bg-accent/90">
                     <Link href={`/packages/${pkg.slug}`}>אנחנו רוצים לשמוע פרטים</Link>

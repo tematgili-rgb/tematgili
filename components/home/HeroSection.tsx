@@ -90,7 +90,7 @@ export default async function HeroSection() {
                 priority
                 className="hidden mx-auto lg:mx-0 lg:me-auto lg:block h-24 md:h-28 lg:h-32 w-auto [filter:drop-shadow(0_0_18px_rgba(255,235,240,0.95))_drop-shadow(0_0_42px_rgba(244,168,184,0.55))]"
               />
-              <span className="block text-primary mt-3 text-4xl md:text-5xl lg:text-6xl whitespace-nowrap font-black text-center lg:text-right [-webkit-text-stroke:5px_white] [paint-order:stroke_fill]">
+              <span className="block text-primary mt-3 text-4xl md:text-5xl lg:text-6xl break-words leading-[1.15] font-black text-center lg:text-right [-webkit-text-stroke:5px_white] [paint-order:stroke_fill]">
                 {s.heroTitle}
               </span>
             </h1>
@@ -110,15 +110,15 @@ export default async function HeroSection() {
                 <div className="flex text-yellow-400 text-base leading-none" aria-label="דירוג 5 מתוך 5">
                   <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                 </div>
-                <span>אלפי לקוחות מרוצים</span>
+                <span>עיצוב אישי לכל אירוע</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true" />
-                <span>זמן אספקה מהיר</span>
+                <span>הכנה שבוע וחצי מראש לפחות</span>
               </div>
               <div className="flex items-center gap-2">
                 <span aria-hidden="true">🇮🇱</span>
-                <span>תוצרת ישראל</span>
+                <span>משלוח לכל הארץ</span>
               </div>
             </div>
           </div>

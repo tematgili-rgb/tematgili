@@ -16,7 +16,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 async function fetchProduct(slug: string) {
   try {
     return await getProductBySlug(slug)
-  } catch {
+  } catch (err) {
+    console.error('[product] failed to load product', slug, err)
     return null
   }
 }

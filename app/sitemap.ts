@@ -1,6 +1,7 @@
+export const dynamic = 'force-dynamic'
 import type { MetadataRoute } from 'next'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tematgili.co.il'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
 const STATIC_PATHS = [
   '/',
@@ -45,13 +46,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     dynamicEntries = [
       ...products.map((p: any) => ({
-        url: `${SITE_URL}/products/${p.slug}`,
+        url: `${SITE_URL}/products/${encodeURIComponent(p.slug || p.id)}`,
         lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
       })),
       ...packages.map((p: any) => ({
-        url: `${SITE_URL}/packages/${p.slug}`,
+        url: `${SITE_URL}/packages/${encodeURIComponent(p.slug || p.id)}`,
         lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
@@ -61,5 +62,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.warn('[sitemap] dynamic section skipped', err)
   }
 
-  return [...staticEntries, ...dynamicEntries]
+  return Array.from(new Map([...staticEntries, ...dynamicEntries].map((e) => [e.url, e])).values())
 }

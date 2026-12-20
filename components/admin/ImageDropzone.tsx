@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { Upload, X, Loader2 } from 'lucide-react'
 import { uploadFile } from '@/lib/storage'
@@ -17,6 +17,7 @@ export default function ImageDropzone({ onUpload, path, currentUrl, label }: Ima
   const [uploading, setUploading] = useState(false)
   const [preview, setPreview] = useState<string | undefined>(currentUrl)
   const [error, setError] = useState<string | null>(null)
+  useEffect(()=>{setPreview(currentUrl)},[currentUrl])
 
   const onDrop = useCallback(
     async (files: File[]) => {
@@ -32,7 +33,14 @@ export default function ImageDropzone({ onUpload, path, currentUrl, label }: Ima
         onUpload(url)
       } catch (e: any) {
         console.error(e)
-        setError('שגיאה בהעלאת תמונה')
+        const code = e?.code || ''
+        setError(
+          code.includes('unauthorized') || code.includes('permission')
+            ? 'אין הרשאה להעלות ל־Firebase Storage. בדקו חוקי Storage ושהאדמין מחובר.'
+            : code.includes('quota') || code.includes('bucket')
+              ? 'אחסון התמונות ב־Firebase אינו זמין בתוכנית הנוכחית.'
+              : e?.message || 'שגיאה בהעלאת תמונה'
+        )
       } finally {
         setUploading(false)
       }
@@ -44,6 +52,8 @@ export default function ImageDropzone({ onUpload, path, currentUrl, label }: Ima
     onDrop,
     accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif'] },
     multiple: false,
+    maxSize: 15 * 1024 * 1024,
+    onDropRejected: () => setError('אפשר להעלות רק תמונה עד 15MB'),
     disabled: uploading,
   })
 

@@ -80,7 +80,7 @@ export default function PackageForm({ initial, packageId }: Props) {
     if (!name.trim()) return 'נדרש שם חבילה'
     if (!slug.trim()) return 'נדרש slug'
     if (!description.trim()) return 'נדרש תיאור'
-    if (startingPrice <= 0) return 'המחיר חייב להיות חיובי'
+    if (startingPrice < 0 || Number.isNaN(startingPrice)) return 'המחיר לא יכול להיות שלילי. השאירו 0 לחבילה בלי מחיר.'
     if (!imageUrl) return 'נדרשת תמונה'
     return null
   }
@@ -171,14 +171,13 @@ export default function PackageForm({ initial, packageId }: Props) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <Label htmlFor="price">מחיר התחלתי (₪) *</Label>
+            <Label htmlFor="price">מחיר התחלתי (₪) — 0 = בלי מחיר, פנייה בוואטסאפ</Label>
             <Input
               id="price"
               type="number"
-              min={1}
+              min={0}
               value={startingPrice}
               onChange={(e) => setStartingPrice(Number(e.target.value))}
-              required
             />
           </div>
           <div>

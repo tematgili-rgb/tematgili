@@ -46,6 +46,18 @@ export const COLLECTIONS = {
   eventTypes: 'eventTypes',
 } as const
 
+function stripUndefined<T extends Record<string, any>>(data: T): Record<string, any> {
+  return Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined))
+}
+function sortBy<T>(items:T[],field?:string):T[]{
+ if(!field)return items
+ return [...items].sort((a:any,b:any)=>{
+  const av=a?.[field],bv=b?.[field]
+  const an=typeof av==='number'?av:av?.toMillis?.()??0
+  const bn=typeof bv==='number'?bv:bv?.toMillis?.()??0
+  return an-bn
+ })
+}
 function ensureFirebase(): Firestore {
   if (!isFirebaseConfigured || !db) {
     throw new Error('Firebase is not initialized')
@@ -65,7 +77,7 @@ export async function createDocument<T extends Record<string, any>>(
 ): Promise<string> {
   const fs = ensureFirebase()
   const ref = await addDoc(collection(fs, name), {
-    ...data,
+    ...stripUndefined(data),
     createdAt: serverTimestamp(),
   })
   return ref.id
@@ -85,7 +97,7 @@ export async function updateDocument<T extends Record<string, any>>(
 ): Promise<void> {
   const fs = ensureFirebase()
   await updateDoc(doc(fs, name, id), {
-    ...data,
+    ...stripUndefined(data as Record<string, any>),
     updatedAt: serverTimestamp(),
   } as Record<string, any>)
 }
@@ -102,11 +114,43 @@ export async function queryDocuments<T>(
   limitCount?: number
 ): Promise<T[]> {
   const fs = ensureFirebase()
-  const constraints: QueryConstraint[] = filters.map((f) => where(f.field, f.op, f.value))
-  if (orderByField) constraints.push(orderBy(orderByField))
-  if (limitCount) constraints.push(fbLimit(limitCount))
-  const snap = await getDocs(query(collection(fs, name), ...constraints))
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as DocumentData) })) as T[]
+  const run = async (withOrder: boolean, withFilters = true) => {
+    const constraints: QueryConstraint[] = withFilters
+      ? filters.map((f) => where(f.field, f.op, f.value))
+      : []
+    if (withOrder && orderByField) constraints.push(orderBy(orderByField))
+    if (limitCount && withFilters) constraints.push(fbLimit(limitCount))
+    const snap = await getDocs(query(collection(fs, name), ...constraints))
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as DocumentData) })) as T[]
+  }
+  try {
+    return await run(true)
+  } catch (err) {
+    // Composite indexes (where+orderBy) may be missing; retry without orderBy
+    // and sort in memory instead of returning an empty page.
+    console.error(`[db] query ${name} failed, retrying without orderBy`, err)
+    try {
+      return sortBy(await run(false), orderByField)
+    } catch (err2) {
+      console.error(`[db] query ${name} failed, retrying unfiltered`, err2)
+      const all = await run(false, false)
+      const filtered = all.filter((item: any) =>
+        filters.every((f) => (f.op === '==' ? item?.[f.field] === f.value : true))
+      )
+      return sortBy(filtered, orderByField).slice(0, limitCount)
+    }
+  }
+}
+async function getBySlugOrId<T extends {slug?:string}>(name:string,raw:string):Promise<T|null>{
+  let slug=raw.trim()
+  try{slug=decodeURIComponent(slug)}catch{}
+  const bySlug=await queryDocuments<T>(name,[{field:'slug',op:'==',value:slug}],undefined,1)
+  if(bySlug[0])return bySlug[0]
+  const byId=await getDocument<T>(name,slug).catch((e)=>{console.error(`[db] ${name}/${slug} lookup failed`,e);return null})
+  if(byId)return byId
+  const all=await getAllDocuments<T>(name)
+  const norm=(v:string)=>v.trim().toLowerCase()
+  return all.find((x:any)=>norm(String(x.slug||''))===norm(slug)||norm(String(x.id||''))===norm(slug))||null
 }
 
 export async function getAllDocuments<T>(name: string): Promise<T[]> {
@@ -152,13 +196,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const results = await queryDocuments<Product>(
-    COLLECTIONS.products,
-    [{ field: 'slug', op: '==', value: slug }],
-    undefined,
-    1
-  )
-  return results[0] || null
+  return getBySlugOrId<Product>(COLLECTIONS.products, slug)
 }
 
 export async function getProductsByCategory(cat: ProductCategoryId): Promise<Product[]> {
@@ -213,13 +251,7 @@ export async function getActivePackages(): Promise<Package[]> {
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
-  const results = await queryDocuments<Package>(
-    COLLECTIONS.packages,
-    [{ field: 'slug', op: '==', value: slug }],
-    undefined,
-    1
-  )
-  return results[0] || null
+  return getBySlugOrId<Package>(COLLECTIONS.packages, slug)
 }
 
 export async function getActiveCategories(): Promise<Category[]> {
@@ -339,7 +371,7 @@ export async function updateSettings(data: Partial<Settings>): Promise<void> {
   const fs = ensureFirebase()
   await setDoc(
     doc(fs, COLLECTIONS.settings, 'site'),
-    { ...data, updatedAt: serverTimestamp() },
+    { ...stripUndefined(data as Record<string, any>), updatedAt: serverTimestamp() },
     { merge: true }
   )
 }

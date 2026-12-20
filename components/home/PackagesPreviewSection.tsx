@@ -3,13 +3,15 @@ import Image from 'next/image'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getActivePackages } from '@/lib/db'
+import WhatsAppButton from '@/components/common/WhatsAppButton'
 import type { Package } from '@/lib/types'
 
 export default async function PackagesPreviewSection() {
   let packages: Package[] = []
   try {
     packages = (await getActivePackages()).slice(0, 3)
-  } catch {
+  } catch (err) {
+    console.error('[home packages] failed to load packages', err)
     packages = []
   }
 
@@ -53,9 +55,11 @@ export default async function PackagesPreviewSection() {
                   </p>
                 )}
                 <div className="flex items-center justify-between pt-4 border-t border-primary-soft">
-                  <span className="text-lg font-bold text-accent">
-                    החל מ-₪{pkg.startingPrice}
-                  </span>
+                  {pkg.startingPrice > 0 ? (
+                    <span className="text-lg font-bold text-accent">החל מ-₪{pkg.startingPrice}</span>
+                  ) : (
+                    <WhatsAppButton source="home_packages" label="לפי תקציב בוואטסאפ" message={`היי! אני מתעניין/ת ב${pkg.name}. אשמח לבנות מארז לפי תקציב.`} />
+                  )}
                   <Button asChild variant="outline" size="sm">
                     <Link href={`/packages/${pkg.slug}`}>פרטים נוספים</Link>
                   </Button>

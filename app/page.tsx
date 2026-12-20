@@ -19,6 +19,7 @@ const ContactFormSection = nextDynamic(() => import('@/components/home/ContactFo
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   title: `${SITE_NAME} — ${SITE_TAGLINE}`,
   description:
     'מוצרי מיתוג מודפסים בהתאמה אישית: חוברות צביעה, עטיפות שוקולד, קופסאות פופקורן, כובעי מסיבה ועוד. הפכו כל אירוע למיוחד.',
