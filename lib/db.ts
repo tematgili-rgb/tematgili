@@ -265,21 +265,22 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   )
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const product = await withTimeout(getBySlugOrId<Product>(COLLECTIONS.products, slug)).catch((err) => {
-    console.error('[db] product SDK lookup failed, trying Firestore REST', err)
-    return null
-  })
-  if (product) return product
+async function getBySlugRestFirst<T extends { id: string; slug?: string }>(name: string, slug: string): Promise<T | null> {
   let decoded = slug.trim()
   try { decoded = decodeURIComponent(decoded) } catch {}
   const norm = (v: string) => v.trim().toLowerCase()
-  const products = await fetchCollectionRest<Product>(COLLECTIONS.products)
-  return (
-    products.find(
-      (item) => norm(String(item.slug || '')) === norm(decoded) || norm(item.id) === norm(decoded)
-    ) || null
-  )
+  try {
+    const items = await fetchCollectionRest<T>(name)
+    const found = items.find((item) => norm(String(item.slug || '')) === norm(decoded) || norm(item.id) === norm(decoded))
+    if (found) return found
+  } catch (err) {
+    console.error(`[db] ${name} REST lookup failed, trying SDK`, err)
+  }
+  return withTimeout(getBySlugOrId<T>(name, slug), 2500).catch(() => null)
+}
+
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  return getBySlugRestFirst<Product>(COLLECTIONS.products, slug)
 }
 
 export async function getProductsByCategory(cat: ProductCategoryId): Promise<Product[]> {
@@ -336,20 +337,7 @@ export async function getActivePackages(): Promise<Package[]> {
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
-  const pkg = await withTimeout(getBySlugOrId<Package>(COLLECTIONS.packages, slug)).catch((err) => {
-    console.error('[db] package SDK lookup failed, trying Firestore REST', err)
-    return null
-  })
-  if (pkg) return pkg
-  let decoded = slug.trim()
-  try { decoded = decodeURIComponent(decoded) } catch {}
-  const norm = (v: string) => v.trim().toLowerCase()
-  const packages = await fetchCollectionRest<Package>(COLLECTIONS.packages)
-  return (
-    packages.find(
-      (item) => norm(String(item.slug || '')) === norm(decoded) || norm(item.id) === norm(decoded)
-    ) || null
-  )
+  return getBySlugRestFirst<Package>(COLLECTIONS.packages, slug)
 }
 
 export async function getActiveCategories(): Promise<Category[]> {
