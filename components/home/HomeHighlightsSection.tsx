@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 const paths = [
   { title: 'ימי הולדת', text: 'חבילות ומוצרים בעיצוב אישי, בלי מינימום הזמנה.', image: '/gallery/gallery-08.jpg', href: '/birthday-branded-packages' },
+  { title: 'יום המחנך', text: 'מתנות ממותגות לצוות החינוכי, בהקדשה אישית ולפי תקציב הוועד.', image: '/gallery/teacher-day-1.jpg', href: '/teacher-day' },
   { title: 'ועדים ועסקים', text: 'מארזי מתנות לפי תקציב ומיתוג החברה.', image: '/gallery/employee-gift-box.jpg', href: '/employee-gifts' },
 ]
 const favorites = [
@@ -18,7 +19,7 @@ export default function HomeHighlightsSection() {
       <div className="container mx-auto px-4 space-y-14">
         <div>
           <h2 className="text-3xl font-black text-center text-text-dark">למי אנחנו ממתגים?</h2>
-          <div className="grid md:grid-cols-2 gap-5 mt-7">
+          <div className="grid md:grid-cols-3 gap-5 mt-7">
             {paths.map((p) => (
               <Link key={p.title} href={p.href} className="rounded-3xl overflow-hidden border-2 border-primary-soft bg-primary-soft/30 hover:shadow-lg transition-shadow">
                 <div className="relative aspect-[16/9]"><Image src={p.image} alt={p.title} fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" /></div>
