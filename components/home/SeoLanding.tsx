@@ -1,12 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-export default function SeoLanding({ title, intro, image, bullets, links }: {
+export default function SeoLanding({ title, intro, image, bullets, links, gallery }: {
   title: string
   intro: string
   image: string
   bullets: string[]
   links: { href: string; label: string }[]
+  gallery?: { src: string; alt: string }[]
 }) {
   return (
     <main className="container mx-auto px-4 py-12 md:py-16">
@@ -26,6 +27,19 @@ export default function SeoLanding({ title, intro, image, bullets, links }: {
           <Image src={image} alt={title} fill className="object-cover" sizes="(max-width:1024px) 100vw, 50vw" priority />
         </div>
       </div>
+      {gallery && gallery.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-2xl md:text-3xl font-black text-text-dark text-center">מגוון מארזים לעובדים לדוגמה</h2>
+          <p className="mt-2 text-center text-text-dark/70">כל מארז נבנה לפי תקציב, כמות ומיתוג החברה.</p>
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {gallery.map((g) => (
+              <div key={g.src} className="relative aspect-square rounded-3xl overflow-hidden border-2 border-primary-soft">
+                <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   )
 }
