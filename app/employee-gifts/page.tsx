@@ -6,5 +6,5 @@ export const metadata: Metadata = {
   alternates: { canonical: '/employee-gifts' },
 }
 export default function Page() {
-  return <SeoLanding title="מתנות ממותגות לעובדים" intro="מארזי מתנות לוועדים, חברות ועסקים, במיתוג החברה ובהתאמה לתקציב שלכם. מתאים לחגים, סוף שנה, ימי הולדת לעובדים ואירועי חברה." image="/gallery/pringles-regular.jpg" bullets={['בניית מארז לפי תקציב וכמות','מיתוג חברה, לוגו או הקדשה אישית','שוקולד, פחיות, חטיפים ומוצרים ממותגים','משלוח לכל הארץ, הכנה שבוע וחצי מראש לפחות']} links={[{href:'/packages/employee-gifts',label:'למארזי עובדים'},{href:'/products',label:'למוצרים ממותגים'}]} />
+  return <SeoLanding title="מתנות ממותגות לעובדים" intro="מארזי מתנות לוועדים, חברות ועסקים, במיתוג החברה ובהתאמה לתקציב שלכם. מתאים לחגים, סוף שנה, ימי הולדת לעובדים ואירועי חברה." image="/gallery/employee-gift-box.jpg" bullets={['בניית מארז לפי תקציב וכמות','מיתוג חברה, לוגו או הקדשה אישית','שוקולד, פחיות, חטיפים ומוצרים ממותגים','משלוח לכל הארץ, הכנה שבוע וחצי מראש לפחות']} links={[{href:'/packages/employee-gifts',label:'למארזי עובדים'},{href:'/products',label:'למוצרים ממותגים'}]} />
 }

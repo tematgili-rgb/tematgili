@@ -3,12 +3,12 @@ import Link from 'next/link'
 
 const paths = [
   { title: 'ימי הולדת', text: 'חבילות ומוצרים בעיצוב אישי, בלי מינימום הזמנה.', image: '/gallery/gallery-08.jpg', href: '/birthday-branded-packages' },
-  { title: 'ועדים ועסקים', text: 'מארזי מתנות לפי תקציב ומיתוג החברה.', image: '/gallery/pringles-regular.jpg', href: '/employee-gifts' },
+  { title: 'ועדים ועסקים', text: 'מארזי מתנות לפי תקציב ומיתוג החברה.', image: '/gallery/employee-gift-box.jpg', href: '/employee-gifts' },
 ]
 const favorites = [
   { title: 'פרינגלס רגיל ממותג', price: '13 ש״ח ליחידה', image: '/gallery/pringles-regular.jpg', href: '/products/branded-pringles' },
   { title: 'פרינגלס שייקר ממותג', price: '18 ש״ח ליחידה', image: '/gallery/pringles-shaker.jpg', href: '/products/pringles-shaker' },
-  { title: 'שוקולד עלית ממותג', price: '19 ש״ח ליחידה', image: '/gallery/gallery-08.jpg', href: '/products/branded-chocolate' },
+  { title: 'שוקולד עלית ממותג', price: '19 ש״ח ליחידה', image: '/gallery/branded-chocolate.jpg', href: '/products/branded-chocolate' },
   { title: 'חטיף ממותג', price: '10 ש״ח ליחידה', image: '/gallery/gallery-09.jpg', href: '/products/branded-snack-choice' },
 ]
 
