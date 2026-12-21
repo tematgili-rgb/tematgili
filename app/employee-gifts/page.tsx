@@ -1,0 +1,10 @@
+import type { Metadata } from 'next'
+import SeoLanding from '@/components/home/SeoLanding'
+export const metadata: Metadata = {
+  title: 'מתנות ממותגות לעובדים ומארזים לוועדים — תמתגילי',
+  description: 'מארזי מתנות ממותגים לעובדים, ועדים וחברות במיתוג החברה ובהתאמה לתקציב. משלוח לכל הארץ, הזמנה שבוע וחצי מראש לפחות.',
+  alternates: { canonical: '/employee-gifts' },
+}
+export default function Page() {
+  return <SeoLanding title="מתנות ממותגות לעובדים" intro="מארזי מתנות לוועדים, חברות ועסקים, במיתוג החברה ובהתאמה לתקציב שלכם. מתאים לחגים, סוף שנה, ימי הולדת לעובדים ואירועי חברה." image="/gallery/pringles-regular.jpg" bullets={['בניית מארז לפי תקציב וכמות','מיתוג חברה, לוגו או הקדשה אישית','שוקולד, פחיות, חטיפים ומוצרים ממותגים','משלוח לכל הארץ, הכנה שבוע וחצי מראש לפחות']} links={[{href:'/packages/employee-gifts',label:'למארזי עובדים'},{href:'/products',label:'למוצרים ממותגים'}]} />
+}

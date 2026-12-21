@@ -2,8 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 const paths = [
-  { title: 'ימי הולדת', text: 'חבילות ומוצרים בעיצוב אישי, בלי מינימום הזמנה.', image: '/gallery/gallery-08.jpg', href: '/packages' },
-  { title: 'ועדים ועסקים', text: 'מארזי מתנות לפי תקציב ומיתוג החברה.', image: '/gallery/pringles-regular.jpg', href: '/packages/employee-gifts' },
+  { title: 'ימי הולדת', text: 'חבילות ומוצרים בעיצוב אישי, בלי מינימום הזמנה.', image: '/gallery/gallery-08.jpg', href: '/birthday-branded-packages' },
+  { title: 'ועדים ועסקים', text: 'מארזי מתנות לפי תקציב ומיתוג החברה.', image: '/gallery/pringles-regular.jpg', href: '/employee-gifts' },
 ]
 const favorites = [
   { title: 'פרינגלס רגיל ממותג', price: '13 ש״ח ליחידה', image: '/gallery/pringles-regular.jpg', href: '/products/branded-pringles' },
