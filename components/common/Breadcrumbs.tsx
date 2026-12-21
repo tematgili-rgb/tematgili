@@ -18,7 +18,7 @@ export default function Breadcrumbs({ items }: Props) {
       '@type': 'ListItem',
       position: idx + 1,
       name: item.label,
-      ...(item.href ? { item: item.href } : {}),
+      ...(item.href ? { item: new URL(item.href, 'https://www.tematgili.com').toString() } : {}),
     })),
   }
 
