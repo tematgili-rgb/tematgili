@@ -32,6 +32,24 @@ STATIC_GALLERY.push(
     sortOrder: 27,
     createdAt: new Date(),
   } as SiteImage,
+  {
+    id: 'static-gallery-branded-chocolate',
+    category: 'gallery',
+    name: 'שוקולד עלית ממותג',
+    imageUrl: '/gallery/branded-chocolate.jpg',
+    isActive: true,
+    sortOrder: 28,
+    createdAt: new Date(),
+  } as SiteImage,
+  {
+    id: 'static-gallery-employee-gift-box',
+    category: 'gallery',
+    name: 'מארז מתנה לעובדים',
+    imageUrl: '/gallery/employee-gift-box.jpg',
+    isActive: true,
+    sortOrder: 29,
+    createdAt: new Date(),
+  } as SiteImage,
 )
 
 const STATIC_LOGO: SiteImage[] = [
