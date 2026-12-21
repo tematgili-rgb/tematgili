@@ -21,9 +21,9 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  title: 'תמתגילי — מארזים ממותגים לימי הולדת ומתנות לעובדים',
   description:
-    'מוצרי מיתוג מודפסים בהתאמה אישית: חוברות צביעה, עטיפות שוקולד, קופסאות פופקורן, כובעי מסיבה ועוד. הפכו כל אירוע למיוחד.',
+    'מארזים ומוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים: שוקולד ממותג, חטיפים, פרינגלס וחבילות מוכנות. בלי מינימום הזמנה, משלוח לכל הארץ.',
 }
 
 export default function HomePage() {

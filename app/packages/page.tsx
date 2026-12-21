@@ -12,8 +12,8 @@ import type { Package } from '@/lib/types'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/packages' },
-  title: 'חבילות לאירועים — תמתגילי',
-  description: 'חבילות מיתוג מוכנות לימי הולדת, חתונות, אירועי חברה ועוד.',
+  title: 'חבילות יום הולדת ומארזי מתנות לעובדים — תמתגילי',
+  description: 'חבילות יום הולדת ממותגות החל מ־21 ש״ח ומארזי מתנות לעובדים לפי תקציב, בעיצוב אישי ובמיתוג החברה. משלוח לכל הארץ.',
 }
 
 export default async function PackagesPage() {
