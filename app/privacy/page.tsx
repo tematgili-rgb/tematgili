@@ -11,13 +11,13 @@ export default function PrivacyPage() {
     <div className="container mx-auto px-4 py-12 md:py-16">
       <article className="max-w-3xl mx-auto bg-white rounded-2xl p-6 md:p-10 border-2 border-primary-soft shadow-sm prose-rtl">
         <h1 className="text-3xl md:text-4xl font-bold text-text-dark mb-2">מדיניות פרטיות</h1>
-        <p className="text-text-dark/60 mb-8">עדכון אחרון: 06/05/2026</p>
+        <p className="text-text-dark/60 mb-8">עדכון אחרון: 21/12/2026</p>
 
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">1. כללי</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            תמתגילי (להלן: &quot;החברה&quot;, &quot;אנחנו&quot;) מכבדת את פרטיותכם. מסמך זה מתאר את האופן שבו אנו אוספים,
-            משתמשים ומגנים על המידע האישי שלכם בעת השימוש באתר tematgili.co.il. השימוש באתר מהווה
+            תמתגילי, עוסק פטור (להלן: &quot;העסק&quot;, &quot;אנחנו&quot;), מכבדת את פרטיותכם. מסמך זה מתאר את האופן שבו אנו
+            אוספים, משתמשים ומגנים על המידע האישי שלכם בעת השימוש באתר tematgili.com. השימוש באתר מהווה
             הסכמה למדיניות זו, ומיישם את הוראות חוק הגנת הפרטיות, התשמ״א-1981 ותיקון 13 לחוק (תיקון
             2024).
           </p>

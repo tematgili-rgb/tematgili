@@ -70,7 +70,9 @@ export default function AccessibilityPage() {
             אם נתקלתם בקושי בנגישות, או יש לכם הצעות לשיפור - אנו נשמח לקבל פנייה.
           </p>
           <ul className="list-none pr-0 space-y-1 text-text-dark/85">
-            <li>אימייל לרכזת הנגישות: <ContactEmail /></li>
+            <li>רכז נגישות: אהרון</li>
+            <li>טלפון: 052-575-1520</li>
+            <li>אימייל: <ContactEmail /></li>
             <li>טופס יצירת קשר באתר.</li>
             <li>זמן תגובה: עד 5 ימי עסקים.</li>
           </ul>

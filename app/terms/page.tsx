@@ -10,13 +10,14 @@ export default function TermsPage() {
     <div className="container mx-auto px-4 py-12 md:py-16">
       <article className="max-w-3xl mx-auto bg-white rounded-2xl p-6 md:p-10 border-2 border-primary-soft shadow-sm">
         <h1 className="text-3xl md:text-4xl font-bold text-text-dark mb-2">תקנון</h1>
-        <p className="text-text-dark/60 mb-8">עדכון אחרון: 06/05/2026</p>
+        <p className="text-text-dark/60 mb-8">עדכון אחרון: 21/12/2026</p>
 
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">1. כללי</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            ברוכות הבאות לאתר תמתגילי. השימוש באתר ובשירותים המוצעים בו כפוף לתנאים שלהלן. השימוש
-            באתר מהווה הסכמה לתנאים אלה במלואם. אם אינך מסכימה לתנאים - אנא הימנעי משימוש באתר.
+            האתר מופעל על ידי תמתגילי, עוסק פטור. כתובת למסירת הודעות: אריק איינשטיין 18, עכו.
+            טלפון ווואטסאפ: 052-479-6726. דוא״ל: tematgili@gmail.com. השימוש באתר ובשירותים
+            המוצעים בו כפוף לתנאים שלהלן ומהווה הסכמה לתנאים אלה במלואם.
           </p>
         </section>
 
@@ -31,8 +32,9 @@ export default function TermsPage() {
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">3. מחירים והצעות</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            המחירים המופיעים באתר הם מחירי בסיס (&quot;החל מ-&quot;) המתייחסים לכמות המינימום הנקובה. המחיר
-            הסופי ייקבע בהתאם לכמות, מורכבות העיצוב, חומרי הגלם ודמי המשלוח. הצעת מחיר תקפה ל-14 יום
+            המחירים המופיעים באתר הם מחירים סופיים בשקלים. העסק הוא עוסק פטור ואינו גובה מע״מ בנוסף
+            למחיר. במוצרי ימי ההולדת אין מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. במארזים
+            לפי תקציב המחיר הסופי ייקבע בהצעת מחיר לפי כמות, עיצוב ומשלוח. הצעת מחיר תקפה ל-14 יום
             ממועד שליחתה אלא אם צוין אחרת.
           </p>
         </section>
@@ -41,8 +43,9 @@ export default function TermsPage() {
           <h2 className="text-xl font-bold text-text-dark">4. ביטולים והחזרות</h2>
           <p className="text-text-dark/85 leading-relaxed">
             מאחר שמדובר במוצרים המיוצרים בהתאמה אישית (&quot;טובין שיוצרו במיוחד בעבור הצרכן&quot; כהגדרתם
-            בחוק הגנת הצרכן), לא ניתן לבטל הזמנה לאחר אישור העיצוב הסופי והתחלת הייצור. במקרה של
-            פגם או טעות בייצור מצדנו - נחליף את המוצר ללא עלות.
+            בחוק הגנת הצרכן), לא ניתן לבטל הזמנה לאחר אישורה. במקרה של פגם במוצר או טעות מצדנו,
+            ניתן לבחור בתיקון, בהחלפה או בהחזר כספי מלא לפי מחיר המוצר, ללא דמי ביטול. לפנייה בנושא
+            ביטול, פגם או טעות ניתן לפנות בוואטסאפ או בדוא״ל בצירוף תמונה.
           </p>
         </section>
 
