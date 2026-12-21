@@ -14,6 +14,7 @@ const STATIC_PATHS = [
   '/birthday-branded-packages',
   '/employee-gifts',
   '/branded-chocolate',
+  '/teacher-day',
   '/privacy',
   '/terms',
   '/accessibility',
