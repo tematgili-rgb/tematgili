@@ -274,6 +274,31 @@ export async function updateLeadStatus(id: string, status: Lead['status']): Prom
   return updateDocument<Lead>(COLLECTIONS.leads, id, { status })
 }
 
+// Lead time is two weeks. Firestore copy may still say a week and a half,
+// so normalize it on read until the records are edited in the admin.
+export function fixLeadTimeText<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replaceAll('בהזמנה של שבוע וחצי מראש לפחות', 'בהזמנה של שבועיים מראש לפחות')
+      .replaceAll('הכנה שבוע וחצי מראש לפחות', 'הזמנה שבועיים מראש לפחות')
+      .replaceAll('הזמנה שבוע וחצי מראש לפחות', 'הזמנה שבועיים מראש לפחות')
+      .replaceAll('שבוע וחצי מראש לפחות', 'שבועיים מראש לפחות')
+      .replaceAll('שבוע וחצי', 'שבועיים') as T
+  }
+  if (Array.isArray(value)) return value.map(fixLeadTimeText) as T
+  if (
+    value &&
+    typeof value === 'object' &&
+    !(value instanceof Date) &&
+    Object.getPrototypeOf(value) === Object.prototype
+  ) {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, fixLeadTimeText(v)])
+    ) as T
+  }
+  return value
+}
+
 // Approved product content that lives in code until edited in the admin.
 const CHARACTER_DESIGN_FEATURE = 'ניתן לבחור עיצוב אישי בכל דמות'
 
@@ -339,7 +364,7 @@ function applyProductOverrides(product: Product): Product {
   if (!features.includes(CHARACTER_DESIGN_FEATURE)) {
     result = { ...result, features: [...features, CHARACTER_DESIGN_FEATURE] }
   }
-  return result
+  return fixLeadTimeText(result)
 }
 
 export async function getActiveProducts(): Promise<Product[]> {
@@ -413,17 +438,19 @@ export async function getImagesByCategory(
 }
 
 export async function getActivePackages(): Promise<Package[]> {
-  return withRestFallback<Package>(COLLECTIONS.packages, () =>
+  const packages = await withRestFallback<Package>(COLLECTIONS.packages, () =>
     queryDocuments<Package>(
       COLLECTIONS.packages,
       [{ field: 'isActive', op: '==', value: true }],
       'sortOrder'
     )
   )
+  return packages.map(fixLeadTimeText)
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
-  return getBySlugRestFirst<Package>(COLLECTIONS.packages, slug)
+  const pkg = await getBySlugRestFirst<Package>(COLLECTIONS.packages, slug)
+  return pkg ? fixLeadTimeText(pkg) : null
 }
 
 export async function getActiveCategories(): Promise<Category[]> {
@@ -539,7 +566,7 @@ export async function getSettings(): Promise<Settings | null> {
     } as RequestInit)
     if (res.ok) {
       const json: any = await res.json()
-      return parseFirestoreFields(json.fields || {}) as Settings
+      return fixLeadTimeText(parseFirestoreFields(json.fields || {}) as Settings)
     }
   } catch (err) {
     console.error('[db] settings REST failed, trying SDK', err)
@@ -547,7 +574,7 @@ export async function getSettings(): Promise<Settings | null> {
   const fs = ensureFirebase()
   const snap = await withTimeout(getDoc(doc(fs, COLLECTIONS.settings, 'site')), 2500)
   if (!snap.exists()) return null
-  return snap.data() as Settings
+  return fixLeadTimeText(snap.data() as Settings)
 }
 
 export async function updateSettings(data: Partial<Settings>): Promise<void> {

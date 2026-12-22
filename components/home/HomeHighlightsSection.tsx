@@ -53,7 +53,7 @@ export default function HomeHighlightsSection() {
             <h2 className="text-2xl font-black text-text-dark">שאלות נפוצות</h2>
             <div className="mt-4 space-y-4 text-text-dark/80">
               <p><b>יש מינימום הזמנה?</b><br />במוצרי ימי ההולדת אין מינימום הזמנה.</p>
-              <p><b>כמה זמן מראש מזמינים?</b><br />שבוע וחצי מראש לפחות.</p>
+              <p><b>כמה זמן מראש מזמינים?</b><br />שבועיים מראש לפחות.</p>
               <p><b>מה כלול במחיר?</b><br />הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ.</p>
             </div>
           </div>

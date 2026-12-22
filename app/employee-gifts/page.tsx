@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import SeoLanding from '@/components/home/SeoLanding'
 export const metadata: Metadata = {
   title: 'מתנות ממותגות לעובדים ומארזים לוועדים — תמתגילי',
-  description: 'מארזי מתנות ממותגים לעובדים, ועדים וחברות במיתוג החברה ובהתאמה לתקציב. משלוח לכל הארץ, הזמנה שבוע וחצי מראש לפחות.',
+  description: 'מארזי מתנות ממותגים לעובדים, ועדים וחברות במיתוג החברה ובהתאמה לתקציב. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
   alternates: { canonical: '/employee-gifts' },
 }
 export default function Page() {
-  return <SeoLanding title="מתנות ממותגות לעובדים" intro="מארזי מתנות לוועדים, חברות ועסקים, במיתוג החברה ובהתאמה לתקציב שלכם. מתאים לחגים, סוף שנה, ימי הולדת לעובדים ואירועי חברה." image="/gallery/employee-gift-box.jpg" bullets={['בניית מארז לפי תקציב וכמות','מיתוג חברה, לוגו או הקדשה אישית','שוקולד, פחיות, חטיפים ומוצרים ממותגים','משלוח לכל הארץ, הכנה שבוע וחצי מראש לפחות']} links={[{href:'/packages/employee-gifts',label:'למארזי עובדים'},{href:'/products',label:'למוצרים ממותגים'}]} galleryTitle="מגוון מארזים לעובדים לדוגמה" gallery={[{src:'/gallery/employee-box-1.jpg',alt:'מארז עובדים עם שמיכה ויומן'},{src:'/gallery/employee-box-2.jpg',alt:'מארז עובדים עם מחברת ובקבוק'},{src:'/gallery/employee-box-3.jpg',alt:'מארז עובדים חורפי'},{src:'/gallery/employee-box-4.jpg',alt:'מארז עובדים עם שמיכה ותרמוס'}]} />
+  return <SeoLanding title="מתנות ממותגות לעובדים" intro="מארזי מתנות לוועדים, חברות ועסקים, במיתוג החברה ובהתאמה לתקציב שלכם. מתאים לחגים, סוף שנה, ימי הולדת לעובדים ואירועי חברה." image="/gallery/employee-gift-box.jpg" bullets={['בניית מארז לפי תקציב וכמות','מיתוג חברה, לוגו או הקדשה אישית','שוקולד, פחיות, חטיפים ומוצרים ממותגים','משלוח לכל הארץ, הזמנה שבועיים מראש לפחות']} links={[{href:'/packages/employee-gifts',label:'למארזי עובדים'},{href:'/products',label:'למוצרים ממותגים'}]} galleryTitle="מגוון מארזים לעובדים לדוגמה" gallery={[{src:'/gallery/employee-box-1.jpg',alt:'מארז עובדים עם שמיכה ויומן'},{src:'/gallery/employee-box-2.jpg',alt:'מארז עובדים עם מחברת ובקבוק'},{src:'/gallery/employee-box-3.jpg',alt:'מארז עובדים חורפי'},{src:'/gallery/employee-box-4.jpg',alt:'מארז עובדים עם שמיכה ותרמוס'}]} />
 }

@@ -114,7 +114,7 @@ export default async function HeroSection() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true" />
-                <span>הכנה שבוע וחצי מראש לפחות</span>
+                <span>הזמנה שבועיים מראש לפחות</span>
               </div>
               <div className="flex items-center gap-2">
                 <span aria-hidden="true">🇮🇱</span>

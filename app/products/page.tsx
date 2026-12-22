@@ -7,7 +7,7 @@ import type { Product } from '@/lib/types'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'מוצרים ממותגים לאירועים וימי הולדת — תמתגילי',
-  description: 'קטלוג מוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים. משלוח לכל הארץ, הכנה שבוע וחצי מראש לפחות.',
+  description: 'קטלוג מוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
   alternates: { canonical: '/products' },
 }
 
