@@ -275,19 +275,40 @@ export async function updateLeadStatus(id: string, status: Lead['status']): Prom
 }
 
 // Approved product content that lives in code until edited in the admin.
+const CHARACTER_DESIGN_FEATURE = 'ניתן לבחור עיצוב אישי בכל דמות'
+
 function applyProductOverrides(product: Product): Product {
+  let result = product
   if (product.slug === 'branded-can-fillings') {
     const description =
       'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד. 19 ₪ לפחית, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
-    return {
+    result = {
       ...product,
       mainImageUrl: '/gallery/branded-can-1.jpg',
-      galleryUrls: ['/gallery/branded-can-1.jpg', '/gallery/branded-can-2.jpg'],
+      galleryUrls: [
+        '/gallery/branded-can-1.jpg',
+        '/gallery/branded-can-2.jpg',
+        '/gallery/branded-can-3.jpg',
+        '/gallery/branded-can-4.jpg',
+        '/gallery/branded-can-5.jpg',
+        '/gallery/branded-can-6.jpg',
+        '/gallery/branded-can-7.jpg',
+      ],
       shortDescription: description,
       longDescription: description,
     }
+  } else if (product.slug === 'branded-marshmallow-spiral') {
+    result = {
+      ...product,
+      mainImageUrl: '/gallery/marshmallow-spiral.jpg',
+      galleryUrls: ['/gallery/marshmallow-spiral.jpg'],
+    }
   }
-  return product
+  const features = result.features || []
+  if (!features.includes(CHARACTER_DESIGN_FEATURE)) {
+    result = { ...result, features: [...features, CHARACTER_DESIGN_FEATURE] }
+  }
+  return result
 }
 
 export async function getActiveProducts(): Promise<Product[]> {
