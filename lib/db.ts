@@ -274,14 +274,31 @@ export async function updateLeadStatus(id: string, status: Lead['status']): Prom
   return updateDocument<Lead>(COLLECTIONS.leads, id, { status })
 }
 
+// Approved product content that lives in code until edited in the admin.
+function applyProductOverrides(product: Product): Product {
+  if (product.slug === 'branded-can-fillings') {
+    const description =
+      'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד. 19 ₪ לפחית, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
+    return {
+      ...product,
+      mainImageUrl: '/gallery/branded-can-1.jpg',
+      galleryUrls: ['/gallery/branded-can-1.jpg', '/gallery/branded-can-2.jpg'],
+      shortDescription: description,
+      longDescription: description,
+    }
+  }
+  return product
+}
+
 export async function getActiveProducts(): Promise<Product[]> {
-  return withRestFallback<Product>(COLLECTIONS.products, () =>
+  const products = await withRestFallback<Product>(COLLECTIONS.products, () =>
     queryDocuments<Product>(
       COLLECTIONS.products,
       [{ field: 'isActive', op: '==', value: true }],
       'sortOrder'
     )
   )
+  return products.map(applyProductOverrides)
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
@@ -304,7 +321,8 @@ async function getBySlugRestFirst<T extends { id: string; slug?: string }>(name:
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  return getBySlugRestFirst<Product>(COLLECTIONS.products, slug)
+  const product = await getBySlugRestFirst<Product>(COLLECTIONS.products, slug)
+  return product ? applyProductOverrides(product) : null
 }
 
 export async function getProductsByCategory(cat: ProductCategoryId): Promise<Product[]> {

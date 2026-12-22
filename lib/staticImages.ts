@@ -50,6 +50,24 @@ STATIC_GALLERY.push(
     sortOrder: 29,
     createdAt: new Date(),
   } as SiteImage,
+  {
+    id: 'static-gallery-branded-can-1',
+    category: 'gallery',
+    name: 'פחית במגוון מילויים 1',
+    imageUrl: '/gallery/branded-can-1.jpg',
+    isActive: true,
+    sortOrder: 30,
+    createdAt: new Date(),
+  } as SiteImage,
+  {
+    id: 'static-gallery-branded-can-2',
+    category: 'gallery',
+    name: 'פחית במגוון מילויים 2',
+    imageUrl: '/gallery/branded-can-2.jpg',
+    isActive: true,
+    sortOrder: 31,
+    createdAt: new Date(),
+  } as SiteImage,
 )
 
 const STATIC_LOGO: SiteImage[] = [
