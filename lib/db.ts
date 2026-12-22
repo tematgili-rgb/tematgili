@@ -99,8 +99,8 @@ function parseFirestoreFields(fields: Record<string, any>): Record<string, any> 
 
 async function fetchCollectionRest<T extends { id: string }>(name: string): Promise<T[]> {
   const res = await fetch(`${FIRESTORE_REST_BASE}/${name}?pageSize=100`, {
-    cache: 'no-store',
-  })
+    next: { revalidate: 60 },
+  } as RequestInit)
   if (!res.ok) throw new Error(`Firestore REST ${name} failed: ${res.status}`)
   const json: any = await res.json()
   return (json.documents || []).map((document: any) => ({
@@ -120,17 +120,47 @@ async function withRestFallback<T extends { id: string; isActive?: boolean; sort
   name: string,
   sdkLoad: () => Promise<T[]>
 ): Promise<T[]> {
+  // REST first: the Firestore client SDK hangs for seconds on the server
+  // (no persistent connection), which made catalog pages take 7s+.
+  // These collections are public-read, so REST is fast and cacheable.
   try {
-    const items = await withTimeout(sdkLoad())
-    if (items.length) return items
-    console.error(`[db] ${name} SDK returned empty, trying Firestore REST`)
+    const items = await fetchCollectionRest<T>(name)
+    const active = items
+      .filter((item) => item.isActive === true)
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+    if (active.length) return active
+    console.error(`[db] ${name} REST returned empty, trying SDK`)
   } catch (err) {
-    console.error(`[db] ${name} SDK failed, trying Firestore REST`, err)
+    console.error(`[db] ${name} REST failed, trying SDK`, err)
   }
-  const items = await fetchCollectionRest<T>(name)
-  return items
-    .filter((item) => item.isActive === true)
-    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+  return withTimeout(sdkLoad(), 2500)
+}
+
+async function fetchApprovedReviewsRest(): Promise<Review[]> {
+  const res = await fetch(`${FIRESTORE_REST_BASE}:runQuery`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: COLLECTIONS.reviews }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'status' },
+            op: 'EQUAL',
+            value: { stringValue: 'approved' },
+          },
+        },
+      },
+    }),
+  })
+  if (!res.ok) throw new Error(`Firestore REST reviews failed: ${res.status}`)
+  const rows: any[] = await res.json()
+  return rows
+    .filter((row) => row.document)
+    .map((row) => ({
+      id: String(row.document.name || '').split('/').pop(),
+      ...parseFirestoreFields(row.document.fields || {}),
+    })) as Review[]
 }
 
 export interface Filter {
@@ -255,14 +285,8 @@ export async function getActiveProducts(): Promise<Product[]> {
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
-  return queryDocuments<Product>(
-    COLLECTIONS.products,
-    [
-      { field: 'isActive', op: '==', value: true },
-      { field: 'isFeatured', op: '==', value: true },
-    ],
-    'sortOrder'
-  )
+  const products = await getActiveProducts()
+  return products.filter((p) => p.isFeatured)
 }
 
 async function getBySlugRestFirst<T extends { id: string; slug?: string }>(name: string, slug: string): Promise<T | null> {
@@ -284,33 +308,25 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 }
 
 export async function getProductsByCategory(cat: ProductCategoryId): Promise<Product[]> {
-  return queryDocuments<Product>(
-    COLLECTIONS.products,
-    [
-      { field: 'category', op: '==', value: cat },
-      { field: 'isActive', op: '==', value: true },
-    ],
-    'sortOrder'
-  )
+  const products = await getActiveProducts()
+  return products.filter((p) => p.category === cat)
 }
 
 export async function getApprovedReviews(): Promise<Review[]> {
-  return queryDocuments<Review>(
-    COLLECTIONS.reviews,
-    [{ field: 'status', op: '==', value: 'approved' }],
-    'createdAt'
-  )
+  try {
+    return await fetchApprovedReviewsRest()
+  } catch (err) {
+    console.error('[db] reviews REST failed, trying SDK', err)
+    return withTimeout(
+      queryDocuments<Review>(COLLECTIONS.reviews, [{ field: 'status', op: '==', value: 'approved' }], 'createdAt'),
+      2500
+    ).catch(() => [])
+  }
 }
 
 export async function getApprovedReviewsByCategory(cat: ProductCategoryId): Promise<Review[]> {
-  return queryDocuments<Review>(
-    COLLECTIONS.reviews,
-    [
-      { field: 'status', op: '==', value: 'approved' },
-      { field: 'productCategory', op: '==', value: cat },
-    ],
-    'createdAt'
-  )
+  const reviews = await getApprovedReviews()
+  return reviews.filter((r) => r.productCategory === cat)
 }
 
 export async function getImagesByCategory(
@@ -447,8 +463,19 @@ export async function deleteEventType(id: string): Promise<void> {
 }
 
 export async function getSettings(): Promise<Settings | null> {
+  try {
+    const res = await fetch(`${FIRESTORE_REST_BASE}/${COLLECTIONS.settings}/site`, {
+      next: { revalidate: 60 },
+    } as RequestInit)
+    if (res.ok) {
+      const json: any = await res.json()
+      return parseFirestoreFields(json.fields || {}) as Settings
+    }
+  } catch (err) {
+    console.error('[db] settings REST failed, trying SDK', err)
+  }
   const fs = ensureFirebase()
-  const snap = await getDoc(doc(fs, COLLECTIONS.settings, 'site'))
+  const snap = await withTimeout(getDoc(doc(fs, COLLECTIONS.settings, 'site')), 2500)
   if (!snap.exists()) return null
   return snap.data() as Settings
 }

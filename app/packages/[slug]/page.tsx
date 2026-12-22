@@ -6,7 +6,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
 import PhoneButton from '@/components/common/PhoneButton'
-import { getPackageBySlug, getDocument } from '@/lib/db'
+import { getPackageBySlug, getActiveProducts } from '@/lib/db'
 import type { Product } from '@/lib/types'
 
 async function fetchPackage(slug: string) {
@@ -41,13 +41,12 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
   if (!pkg) notFound()
 
   const includedProductIds = pkg.includedProducts ?? []
-  const includedProducts: Product[] = (
-    await Promise.all(
-      includedProductIds.map((id) =>
-        getDocument<Product>('products', id).catch(() => null)
-      )
-    )
-  ).filter((p): p is Product => p !== null)
+  const allProducts = includedProductIds.length
+    ? await getActiveProducts().catch(() => [] as Product[])
+    : []
+  const includedProducts: Product[] = includedProductIds
+    .map((id) => allProducts.find((p) => p.id === id))
+    .filter((p): p is Product => p !== undefined)
 
   const waMessage = `היי! אני מתעניין/ת בחבילה "${pkg.name}". אשמח לקבל פרטים נוספים.`
 
