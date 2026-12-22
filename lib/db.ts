@@ -301,7 +301,38 @@ function applyProductOverrides(product: Product): Product {
     result = {
       ...product,
       mainImageUrl: '/gallery/marshmallow-spiral.jpg',
-      galleryUrls: ['/gallery/marshmallow-spiral.jpg'],
+      galleryUrls: [
+        '/gallery/marshmallow-spiral.jpg',
+        '/gallery/marshmallow-spiral-hello-kitty.jpg',
+        '/gallery/marshmallow-spiral-lavi.jpg',
+      ],
+    }
+  } else if (product.slug === 'branded-chocolate') {
+    const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
+    result = {
+      ...product,
+      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg'])),
+    }
+  } else if (product.slug === 'branded-chocolate-wafer') {
+    result = {
+      ...product,
+      mainImageUrl: '/gallery/branded-wafer-pink-1.jpg',
+      galleryUrls: [
+        '/gallery/branded-wafer-pink-1.jpg',
+        '/gallery/branded-wafer-pink-2.jpg',
+      ],
+    }
+  } else if (product.slug === 'branded-snack-choice') {
+    const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
+    result = {
+      ...product,
+      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-wafer-pink-2.jpg'])),
+    }
+  } else if (product.slug === 'branded-popcorn-box') {
+    result = {
+      ...product,
+      mainImageUrl: '/gallery/popcorn-box-spiderman.jpg',
+      galleryUrls: ['/gallery/popcorn-box-spiderman.jpg'],
     }
   }
   const features = result.features || []
