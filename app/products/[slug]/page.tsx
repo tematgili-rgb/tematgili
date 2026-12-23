@@ -219,7 +219,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                           alt={r.name}
                           fill
                           sizes="40px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </div>
                     ) : (

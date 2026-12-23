@@ -73,7 +73,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-contain"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-6xl">🎁</div>
@@ -124,7 +124,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
                               alt={p.name}
                               fill
                               sizes="56px"
-                              className="object-cover"
+                              className="object-contain"
                             />
                           )}
                         </div>

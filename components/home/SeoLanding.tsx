@@ -25,7 +25,7 @@ export default function SeoLanding({ title, intro, image, bullets, links, galler
           </div>
         </div>
         <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-2 border-primary-soft">
-          <Image src={image} alt={title} fill className="object-cover" sizes="(max-width:1024px) 100vw, 50vw" priority />
+          <Image src={image} alt={title} fill className="object-contain" sizes="(max-width:1024px) 100vw, 50vw" priority />
         </div>
       </div>
       {gallery && gallery.length > 0 && (
@@ -35,7 +35,7 @@ export default function SeoLanding({ title, intro, image, bullets, links, galler
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {gallery.map((g) => (
               <div key={g.src} className="relative aspect-square rounded-3xl overflow-hidden border-2 border-primary-soft">
-                <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width:1024px) 50vw, 25vw" />
+                <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width:1024px) 50vw, 25vw" />
               </div>
             ))}
           </div>

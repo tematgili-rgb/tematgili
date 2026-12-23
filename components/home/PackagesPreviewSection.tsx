@@ -42,7 +42,7 @@ export default async function PackagesPreviewSection() {
                     alt={pkg.name}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               )}

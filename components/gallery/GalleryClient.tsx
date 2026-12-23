@@ -89,7 +89,7 @@ export default function GalleryClient({ items }: Props) {
                   width={600}
                   height={800}
                   sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                  className="w-full h-auto block"
+                  className="w-full h-auto block object-contain bg-white"
                 />
               </button>
             ))}
@@ -98,14 +98,14 @@ export default function GalleryClient({ items }: Props) {
       )}
 
       <Dialog open={!!openItem} onOpenChange={(o) => !o && setOpenItem(null)}>
-        <DialogContent className="max-w-[90vw] max-h-[90vh] p-2 flex items-center justify-center">
+        <DialogContent className="w-[96vw] max-w-[96vw] max-h-[94dvh] p-2 flex items-center justify-center overflow-hidden">
           <DialogTitle className="sr-only">{openItem?.alt || 'תמונה'}</DialogTitle>
           {openItem && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={openItem.url}
               alt={openItem.alt}
-              className="max-w-full max-h-[85vh] object-contain rounded-xl"
+              className="block w-auto h-auto max-w-full max-h-[88dvh] object-contain rounded-xl"
             />
           )}
         </DialogContent>

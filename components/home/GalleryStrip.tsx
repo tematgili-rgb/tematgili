@@ -55,7 +55,7 @@ export default async function GalleryStrip() {
                   alt={`גלריה ${idx + 1}`}
                   fill
                   sizes="224px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </Link>
             ))}
@@ -74,7 +74,7 @@ export default async function GalleryStrip() {
                 alt={`גלריה ${idx + 1}`}
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-300"
+                className="object-contain transition-transform duration-300"
               />
             </Link>
           ))}

@@ -54,7 +54,7 @@ export default function ProductGallery({ images, productName }: Props) {
           alt={`${productName} ${activeIdx + 1}`}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
+          className="object-contain"
           priority
         />
         <button
@@ -104,7 +104,7 @@ export default function ProductGallery({ images, productName }: Props) {
                 alt={`${productName} תמונה ${idx + 1}`}
                 fill
                 sizes="80px"
-                className="object-cover"
+                className="object-contain"
               />
             </button>
           ))}
@@ -112,9 +112,9 @@ export default function ProductGallery({ images, productName }: Props) {
       )}
 
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="max-w-5xl p-0 border-0 bg-transparent shadow-none">
+        <DialogContent className="w-[96vw] max-w-5xl max-h-[94dvh] p-0 border-0 bg-transparent shadow-none">
           <div
-            className="relative aspect-square w-full bg-black rounded-2xl overflow-hidden"
+            className="relative aspect-square max-h-[94dvh] w-full bg-black rounded-2xl overflow-hidden"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >

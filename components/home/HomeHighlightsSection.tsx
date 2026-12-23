@@ -10,7 +10,7 @@ const favorites = [
   { title: 'פרינגלס רגיל ממותג', price: '13 ש״ח ליחידה', image: '/gallery/pringles-regular.jpg', href: '/products/branded-pringles' },
   { title: 'פרינגלס שייקר ממותג', price: '18 ש״ח ליחידה', image: '/gallery/pringles-shaker.jpg', href: '/products/pringles-shaker' },
   { title: 'שוקולד עלית ממותג', price: '19 ש״ח ליחידה', image: '/gallery/branded-chocolate.jpg', href: '/products/branded-chocolate' },
-  { title: 'חטיף ממותג', price: '10 ש״ח ליחידה', image: '/gallery/gallery-09.jpg', href: '/products/branded-snack-choice' },
+  { title: 'חטיף ממותג', price: '10 ש״ח ליחידה', image: '/gallery/gallery-12.jpg', href: '/products/branded-snack-choice' },
 ]
 
 export default function HomeHighlightsSection() {
@@ -22,7 +22,7 @@ export default function HomeHighlightsSection() {
           <div className="grid md:grid-cols-3 gap-5 mt-7">
             {paths.map((p) => (
               <Link key={p.title} href={p.href} className="rounded-3xl overflow-hidden border-2 border-primary-soft bg-primary-soft/30 hover:shadow-lg transition-shadow">
-                <div className="relative aspect-[16/9]"><Image src={p.image} alt={p.title} fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" /></div>
+                <div className="relative aspect-[16/9]"><Image src={p.image} alt={p.title} fill className="object-contain" sizes="(max-width:768px) 100vw, 50vw" /></div>
                 <div className="p-5"><h3 className="text-2xl font-black text-text-dark">{p.title}</h3><p className="text-text-dark/70 mt-1">{p.text}</p></div>
               </Link>
             ))}
@@ -33,7 +33,7 @@ export default function HomeHighlightsSection() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
             {favorites.map((p) => (
               <Link key={p.title} href={p.href} className="rounded-3xl overflow-hidden border border-primary-soft bg-white hover:shadow-lg transition-shadow">
-                <div className="relative aspect-square"><Image src={p.image} alt={p.title} fill className="object-cover" sizes="(max-width:768px) 50vw, 25vw" /></div>
+                <div className="relative aspect-square"><Image src={p.image} alt={p.title} fill className="object-contain" sizes="(max-width:768px) 50vw, 25vw" /></div>
                 <div className="p-4"><h3 className="font-bold text-text-dark">{p.title}</h3><p className="text-accent font-bold">{p.price}</p></div>
               </Link>
             ))}

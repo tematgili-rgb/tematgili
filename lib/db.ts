@@ -332,10 +332,10 @@ function applyProductOverrides(product: Product): Product {
   } else if (product.slug === 'branded-marshmallow-spiral') {
     result = {
       ...product,
-      mainImageUrl: '/gallery/marshmallow-spiral.jpg',
+      mainImageUrl: '/gallery/marshmallow-spiral-hello-kitty.jpg',
       galleryUrls: [
-        '/gallery/marshmallow-spiral.jpg',
         '/gallery/marshmallow-spiral-hello-kitty.jpg',
+        '/gallery/marshmallow-spiral.jpg',
         '/gallery/marshmallow-spiral-lavi.jpg',
       ],
     }
@@ -345,23 +345,14 @@ function applyProductOverrides(product: Product): Product {
       ...product,
       galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg', '/gallery/branded-chocolate-israel-hayom.jpg', '/gallery/branded-chocolate-makor-rishon.jpg', '/gallery/branded-chocolate-masav.jpg'])),
     }
-  } else if (product.slug === 'branded-chocolate-wafer') {
-    result = {
-      ...product,
-      mainImageUrl: '/gallery/branded-wafer-pink-1.jpg',
-      galleryUrls: [
-        '/gallery/branded-wafer-pink-1.jpg',
-        '/gallery/branded-wafer-pink-2.jpg',
-      ],
-    }
   } else if (product.slug === 'branded-snack-choice') {
     // Gallery must show the snack itself, not the wafer photo.
     result = { ...product, galleryUrls: [product.mainImageUrl].filter(Boolean) }
   } else if (product.slug === 'branded-piggy-bank') {
     result = {
       ...product,
-      mainImageUrl: '/gallery/branded-piggy-bank.jpg',
-      galleryUrls: ['/gallery/branded-piggy-bank.jpg'],
+      mainImageUrl: '/gallery/branded-piggy-bank-crop.jpg',
+      galleryUrls: ['/gallery/branded-piggy-bank-crop.jpg'],
     }
   } else if (product.slug === 'branded-lunch-box') {
     result = {
@@ -486,9 +477,9 @@ export async function getImagesByCategory(
 
 const PACKAGE_OVERRIDES: Record<string, Partial<Package>> = {
   'basic-birthday-package': { includedItems: ['מטבע שוקולד', 'חטיף ממותג', 'בועות סבון ממותגות'] },
-  'classic-birthday-package': { includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'מטבע שוקולד'] },
+  'classic-birthday-package': { imageUrl: '/gallery/gallery-16.jpg', includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'מטבע שוקולד'] },
   'premium-birthday-package': {
-    imageUrl: '/gallery/popcorn-box-spiderman.jpg',
+    imageUrl: '/gallery/gallery-09.jpg',
     includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'קופסת פופקורן ממותגת', 'בועות סבון ממותגות', 'כובע מסיבה ממותג'],
   },
 }
