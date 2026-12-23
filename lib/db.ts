@@ -320,6 +320,7 @@ function applyProductOverrides(product: Product): Product {
         '/gallery/branded-can-5.jpg',
         '/gallery/branded-can-6.jpg',
         '/gallery/branded-can-7.jpg',
+        '/gallery/branded-can-8.jpg',
       ],
       shortDescription: description,
       longDescription: description,
@@ -352,11 +353,19 @@ function applyProductOverrides(product: Product): Product {
   } else if (product.slug === 'branded-snack-choice') {
     // Gallery must show the snack itself, not the wafer photo.
     result = { ...product, galleryUrls: [product.mainImageUrl].filter(Boolean) }
-  } else if (
-    ['branded-bottle', 'branded-piggy-bank', 'branded-lunch-box', 'branded-lollipop'].includes(
-      product.slug
-    )
-  ) {
+  } else if (product.slug === 'branded-piggy-bank') {
+    result = {
+      ...product,
+      mainImageUrl: '/gallery/branded-piggy-bank.jpg',
+      galleryUrls: ['/gallery/branded-piggy-bank.jpg'],
+    }
+  } else if (product.slug === 'branded-lunch-box') {
+    result = {
+      ...product,
+      mainImageUrl: '/gallery/branded-lunch-box.jpg',
+      galleryUrls: ['/gallery/branded-lunch-box.jpg', '/gallery/branded-lunch-box-roei.jpg'],
+    }
+  } else if (['branded-bottle', 'branded-lollipop'].includes(product.slug)) {
     // No real photo exists yet for these products; the stored image shows a
     // different product, so show the clean placeholder until a real photo
     // is uploaded in the admin (then remove the slug from this list).
