@@ -30,22 +30,21 @@ export default function GalleryClient({ items }: Props) {
 
   return (
     <>
-      <div className="columns-2 md:columns-3 gap-3 md:gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
         {items.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setOpenIdx(idx)}
-            className="block w-full mb-3 md:mb-4 break-inside-avoid rounded-2xl overflow-hidden border-2 border-primary-soft bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 hover:scale-[1.01] transition-transform"
+            className="relative block w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-primary-soft bg-white shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
             aria-label={`הגדל תמונה: ${item.alt}`}
           >
             <Image
               src={item.url}
               alt={item.alt}
-              width={600}
-              height={800}
-              sizes="(max-width: 768px) 50vw, 33vw"
-              className="w-full h-auto block object-contain bg-white"
+              fill
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain bg-white p-1.5"
             />
           </button>
         ))}

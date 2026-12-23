@@ -4,6 +4,8 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light only;
+  background: #FFFAF7;
 }
 
 body {
