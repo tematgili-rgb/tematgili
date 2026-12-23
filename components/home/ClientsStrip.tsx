@@ -34,7 +34,6 @@ export default function ClientsStrip() {
               ) : (
                 <span className={`flex h-14 items-center text-center text-xl font-black leading-tight ${client.styled || 'text-text-dark'}`}>{client.name}</span>
               )}
-              <span className="text-sm font-bold text-text-dark/60 text-center">{client.name}</span>
             </li>
           ))}
         </ul>
