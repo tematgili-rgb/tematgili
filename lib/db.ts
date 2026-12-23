@@ -339,7 +339,7 @@ function applyProductOverrides(product: Product): Product {
     const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
     result = {
       ...product,
-      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg'])),
+      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg', '/gallery/branded-chocolate-israel-hayom.jpg', '/gallery/branded-chocolate-makor-rishon.jpg'])),
     }
   } else if (product.slug === 'branded-chocolate-wafer') {
     result = {
