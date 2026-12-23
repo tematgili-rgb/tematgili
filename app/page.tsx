@@ -7,6 +7,7 @@ import ProductsShowcase from '@/components/home/ProductsShowcase'
 import PackagesPreviewSection from '@/components/home/PackagesPreviewSection'
 import GalleryStrip from '@/components/home/GalleryStrip'
 import HomeHighlightsSection from '@/components/home/HomeHighlightsSection'
+import ClientsStrip from '@/components/home/ClientsStrip'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import FinalCTASection from '@/components/home/FinalCTASection'
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/constants'
@@ -50,12 +51,15 @@ export default function HomePage() {
           <GalleryStrip />
         </div>
         <div className="order-7">
-          <TestimonialsSection />
+          <ClientsStrip />
         </div>
         <div className="order-8">
-          <ContactFormSection />
+          <TestimonialsSection />
         </div>
         <div className="order-9">
+          <ContactFormSection />
+        </div>
+        <div className="order-10">
           <FinalCTASection />
         </div>
       </div>
