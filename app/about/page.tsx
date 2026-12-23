@@ -4,6 +4,7 @@ import Image from 'next/image'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   alternates: { canonical: '/about' },
   title: 'אודות — תמתגילי',
   description:

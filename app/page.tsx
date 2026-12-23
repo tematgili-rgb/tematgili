@@ -21,10 +21,19 @@ const ContactFormSection = nextDynamic(() => import('@/components/home/ContactFo
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
-  title: 'תמתגילי — מארזים ממותגים לימי הולדת ומתנות לעובדים',
+  alternates: { canonical: 'https://www.tematgili.com/' },
+  title: 'תמתגילי | מארזים ממותגים לימי הולדת ומתנות לעובדים',
   description:
-    'מארזים ומוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים: שוקולד ממותג, חטיפים, פרינגלס וחבילות מוכנות. בלי מינימום הזמנה, משלוח לכל הארץ.',
+    'תמתגילי — מארזים ומוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים. שוקולד ממותג, חטיפים, פרינגלס ומארזי מתנות לפי תקציב. הזמנה לפחות שבועיים מראש, משלוח לכל הארץ.',
+  openGraph: {
+    title: 'תמתגילי | מארזים ממותגים לימי הולדת ומתנות לעובדים',
+    description:
+      'מארזים ומוצרים ממותגים בעיצוב אישי לימי הולדת, ועדים ועסקים. משלוח לכל הארץ.',
+    url: 'https://www.tematgili.com/',
+    siteName: 'תמתגילי',
+    locale: 'he_IL',
+    type: 'website',
+  },
 }
 
 export default function HomePage() {

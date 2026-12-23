@@ -8,7 +8,6 @@ const STATIC_PATHS = [
   '/products',
   '/packages',
   '/gallery',
-  '/about',
   '/contact',
   '/faq',
   '/birthday-branded-packages',

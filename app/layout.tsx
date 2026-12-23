@@ -52,7 +52,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-const jsonLd = {
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'תמתגילי',
+    alternateName: 'tematgili',
+    url: SITE_URL,
+    inLanguage: 'he-IL',
+  },
+  {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'תמתגילי',
@@ -67,7 +76,8 @@ const jsonLd = {
     availableLanguage: ['Hebrew'],
   },
   sameAs: [CONTACT_INFO.instagram],
-}
+  },
+]
 
 export default function RootLayout({
   children,
