@@ -285,7 +285,11 @@ export function fixLeadTimeText<T>(value: T): T {
       .replaceAll('שבוע וחצי מראש לפחות', 'שבועיים מראש לפחות')
       .replaceAll('שבוע וחצי', 'שבועיים')
       .replace(/,?\s*החל מ־3 ₪ ליחידה/g, '')
-      .replace(/החל מ[־-]\s*/g, '') as T
+      .replace(/החל מ[־-]\s*/g, '')
+      // Prices live in the price badge only; drop duplicates from descriptions.
+      .replace(/\s*—\s*\d+ ₪ ליחידה/g, '')
+      .replace(/,?\s*\d+ ₪ ליחידה\./g, '.')
+      .replace(/\s*\d+ ₪ לילד,\s*/g, ' ') as T
   }
   if (Array.isArray(value)) return value.map(fixLeadTimeText) as T
   if (
@@ -308,7 +312,7 @@ function applyProductOverrides(product: Product): Product {
   let result = product
   if (product.slug === 'branded-can-fillings') {
     const description =
-      'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד. 19 ₪ לפחית, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
+      'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
     result = {
       ...product,
       mainImageUrl: '/gallery/branded-can-1.jpg',

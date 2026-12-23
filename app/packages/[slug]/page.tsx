@@ -119,9 +119,6 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-text-dark truncate">{p.name}</p>
-                          <p className="text-sm text-accent font-semibold">
-                            ₪{p.startingPrice} ליחידה
-                          </p>
                         </div>
                       </Link>
                     </li>
