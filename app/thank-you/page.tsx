@@ -3,6 +3,7 @@ import Link from 'next/link'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/thank-you' },
   title: 'תודה רבה — תמתגילי',
   description: 'הפנייה התקבלה. ניצור איתכם קשר תוך 24 שעות.',
   robots: { index: false, follow: false },

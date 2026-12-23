@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import SeoLanding from '@/components/home/SeoLanding'
 export const metadata: Metadata = {
-  title: 'שוקולד ממותג בעיצוב אישי — תמתגילי',
+  title: 'שוקולד עלית ממותג לאירועים ולוועדים — תמתגילי',
   description: 'שוקולד עלית ממותג בעיצוב אישי לימי הולדת, ועדים ועסקים, 19 ש״ח ליחידה והנחת כמות מ־50 יחידות. משלוח לכל הארץ.',
   alternates: { canonical: '/branded-chocolate' },
 }

@@ -1,16 +1,15 @@
 import Link from 'next/link'
 import { getMergedCategories } from '@/lib/categories'
+import { getActiveProducts } from '@/lib/db'
 
 export default async function ProductsShowcase() {
-  let categories: Awaited<ReturnType<typeof getMergedCategories>> = []
-  try {
-    categories = await getMergedCategories()
-  } catch {
-    categories = []
-  }
-
+  const [categories, products] = await Promise.all([
+    getMergedCategories().catch(() => []),
+    getActiveProducts().catch(() => []),
+  ])
+  const productCategories = new Set(products.map((p) => p.category))
   const active = categories
-    .filter((c) => c.isActive)
+    .filter((c) => c.isActive && (productCategories.size === 0 || productCategories.has(c.slug)))
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
 
   if (active.length === 0) return null

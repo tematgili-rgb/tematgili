@@ -97,7 +97,7 @@ function parseFirestoreFields(fields: Record<string, any>): Record<string, any> 
   )
 }
 
-async function fetchCollectionRest<T extends { id: string }>(name: string): Promise<T[]> {
+export async function fetchCollectionRest<T extends { id: string }>(name: string): Promise<T[]> {
   const res = await fetch(`${FIRESTORE_REST_BASE}/${name}?pageSize=100`, {
     next: { revalidate: 60 },
   } as RequestInit)
@@ -283,7 +283,9 @@ export function fixLeadTimeText<T>(value: T): T {
       .replaceAll('הכנה שבוע וחצי מראש לפחות', 'הזמנה שבועיים מראש לפחות')
       .replaceAll('הזמנה שבוע וחצי מראש לפחות', 'הזמנה שבועיים מראש לפחות')
       .replaceAll('שבוע וחצי מראש לפחות', 'שבועיים מראש לפחות')
-      .replaceAll('שבוע וחצי', 'שבועיים') as T
+      .replaceAll('שבוע וחצי', 'שבועיים')
+      .replace(/,?\s*החל מ־3 ₪ ליחידה/g, '')
+      .replace(/החל מ[־-]\s*/g, '') as T
   }
   if (Array.isArray(value)) return value.map(fixLeadTimeText) as T
   if (
@@ -348,11 +350,17 @@ function applyProductOverrides(product: Product): Product {
       ],
     }
   } else if (product.slug === 'branded-snack-choice') {
-    const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
-    result = {
-      ...product,
-      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-wafer-pink-2.jpg'])),
-    }
+    // Gallery must show the snack itself, not the wafer photo.
+    result = { ...product, galleryUrls: [product.mainImageUrl].filter(Boolean) }
+  } else if (
+    ['branded-bottle', 'branded-piggy-bank', 'branded-lunch-box', 'branded-lollipop'].includes(
+      product.slug
+    )
+  ) {
+    // No real photo exists yet for these products; the stored image shows a
+    // different product, so show the clean placeholder until a real photo
+    // is uploaded in the admin (then remove the slug from this list).
+    result = { ...product, mainImageUrl: '', galleryUrls: [] }
   } else if (product.slug === 'branded-popcorn-box') {
     result = {
       ...product,
@@ -427,13 +435,25 @@ export async function getApprovedReviewsByCategory(cat: ProductCategoryId): Prom
 export async function getImagesByCategory(
   cat: SiteImage['category']
 ): Promise<SiteImage[]> {
-  return queryDocuments<SiteImage>(
-    COLLECTIONS.siteImages,
-    [
-      { field: 'category', op: '==', value: cat },
-      { field: 'isActive', op: '==', value: true },
-    ],
-    'sortOrder'
+  try {
+    const items = await fetchCollectionRest<SiteImage>(COLLECTIONS.siteImages)
+    const filtered = items
+      .filter((i) => i.category === cat && i.isActive === true)
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+    if (filtered.length) return filtered
+  } catch (err) {
+    console.error('[db] siteImages REST failed, trying SDK', err)
+  }
+  return withTimeout(
+    queryDocuments<SiteImage>(
+      COLLECTIONS.siteImages,
+      [
+        { field: 'category', op: '==', value: cat },
+        { field: 'isActive', op: '==', value: true },
+      ],
+      'sortOrder'
+    ),
+    2500
   )
 }
 
@@ -531,7 +551,12 @@ export async function deleteCarouselItem(id: string, imageUrl: string): Promise<
 export async function getActiveEventTypes(): Promise<EventType[]> {
   // Avoid the composite (isActive + sortOrder) index requirement: load all
   // then filter + sort in memory. Collection is small (~10 docs).
-  const all = await getAllDocuments<EventType>(COLLECTIONS.eventTypes)
+  let all: EventType[] = []
+  try {
+    all = await fetchCollectionRest<EventType>(COLLECTIONS.eventTypes)
+  } catch {
+    all = await withTimeout(getAllDocuments<EventType>(COLLECTIONS.eventTypes), 2500)
+  }
   return all
     .filter((e) => e.isActive)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))

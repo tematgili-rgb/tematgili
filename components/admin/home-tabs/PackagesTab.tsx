@@ -99,7 +99,7 @@ export default function PackagesTab() {
                 <p className="text-xs text-gray-500">{eventName(p.eventType)}</p>
                 <p className="text-sm text-gray-600 line-clamp-2">{p.description}</p>
                 <div className="flex items-center justify-between text-sm pt-2">
-                  <span className="font-bold text-accent">החל מ-₪{p.startingPrice}</span>
+                  <span className="font-bold text-accent">₪{p.startingPrice}</span>
                   <span className="text-gray-500">{p.includedProducts?.length ?? 0} מוצרים</span>
                 </div>
                 <div className="flex gap-1 pt-2 border-t border-primary-soft">

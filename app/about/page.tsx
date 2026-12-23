@@ -4,6 +4,7 @@ import Image from 'next/image'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'אודות — תמתגילי',
   description:
     'תמתגילי - סטודיו לעיצוב ומיתוג מוצרים מודפסים לאירועים ומתנות. הסיפור שלנו, הערכים והייעוד.',
@@ -28,8 +29,7 @@ export default function AboutPage() {
           </p>
           <p className="text-text-dark/80 leading-relaxed">
             התחלנו עם רעיון פשוט: שכל ילד וילדה יוכלו לקבל את המתנה שתמיד חלמו עליה, ושכל הורה יוכל להפיק
-            יום הולדת מושלם בלי כאב ראש. היום אנחנו מלווים מאות לקוחות בשנה - מימי הולדת קטנים ועד
-            אירועים גדולים.
+            יום הולדת מושלם בלי כאב ראש. היום אנחנו מלווים לקוחות מימי הולדת קטנים ועד אירועים גדולים, ועדים ועסקים.
           </p>
         </div>
         <div className="relative aspect-square rounded-2xl overflow-hidden bg-primary-soft">
@@ -73,8 +73,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { icon: '🎨', title: 'עיצוב אישי', text: 'כל הזמנה מקבלת התאמה ייחודית, עם הקשבה לטעם ולסגנון שלכם.' },
-            { icon: '⚡', title: 'מהירות תגובה', text: 'מענה תוך 24 שעות, ייצור מהיר וזמני אספקה אמינים.' },
-            { icon: '💖', title: 'איכות שאוהבים', text: 'הדפסות חדות, חומרים פרימיום, גימור מקצועי - הכל ב-MVP.' },
+            { icon: '⚡', title: 'מהירות תגובה', text: 'מענה אישי בוואטסאפ, הזמנה שבועיים מראש לפחות ומשלוח לכל הארץ.' },
+            { icon: '💖', title: 'איכות שאוהבים', text: 'הדפסות חדות, חומרים פרימיום, גימור מקצועי בכל מוצר.' },
           ].map((c) => (
             <div
               key={c.title}

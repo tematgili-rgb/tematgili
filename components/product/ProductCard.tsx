@@ -87,7 +87,7 @@ export default function ProductCard({
         </h3>
         <div className="mt-auto pt-2">
           <span className="text-base font-bold text-accent">
-            {product.pricePerUnit ? `₪${price} ליח׳` : `החל מ-₪${price}`}
+            {product.pricePerUnit ? `₪${price} ליח׳` : `₪${price}`}
           </span>
         </div>
       </div>

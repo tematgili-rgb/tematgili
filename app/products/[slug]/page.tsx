@@ -11,7 +11,7 @@ import LeadFormInline from '@/components/forms/LeadFormInline'
 import { getProductBySlug, getApprovedReviewsByCategory } from '@/lib/db'
 import { PRODUCT_CATEGORIES } from '@/lib/constants'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
 async function fetchProduct(slug: string) {
   try {
@@ -32,6 +32,7 @@ export async function generateMetadata({
     return { title: 'מוצר לא נמצא' }
   }
   return {
+    alternates: { canonical: `/products/${product.slug}` },
     title: `${product.name} — תמתגילי`,
     description: product.shortDescription,
     openGraph: {
@@ -132,14 +133,10 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 </span>
               ) : (
                 <span className="text-3xl font-black text-accent">
-                  החל מ-₪{product.startingPrice}
+                  ₪{product.startingPrice}
                 </span>
               )}
-              {product.minQuantity > 0 && (
-                <span className="text-sm text-text-dark/60">
-                  • מינ׳ {product.minQuantity} יח׳
-                </span>
-              )}
+              <span className="text-sm text-text-dark/60">• בלי מינימום הזמנה</span>
             </div>
 
             {product.features?.length > 0 && (

@@ -18,8 +18,9 @@ export default function ProductGallery({ images, productName }: Props) {
 
   if (safeImages.length === 0) {
     return (
-      <div className="aspect-square rounded-2xl bg-primary-soft flex items-center justify-center text-6xl">
+      <div className="aspect-square rounded-2xl bg-primary-soft flex flex-col items-center justify-center gap-3 text-6xl">
         🎁
+        <span className="text-lg font-bold text-text-dark/70">{productName}</span>
       </div>
     )
   }

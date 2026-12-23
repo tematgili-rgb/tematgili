@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'תקנון — תמתגילי',
   description: 'תקנון השימוש באתר תמתגילי ובשירותים המוצעים בו.',
 }

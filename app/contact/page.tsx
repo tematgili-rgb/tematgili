@@ -3,6 +3,7 @@ import LeadFormInline from '@/components/forms/LeadFormInline'
 import ContactDetails from './ContactDetails'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'צור קשר — תמתגילי',
   description: 'יצירת קשר עם תמתגילי - מוצרי מיתוג מודפסים בהתאמה אישית לאירועים ומתנות.',
 }

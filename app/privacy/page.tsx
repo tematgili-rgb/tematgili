@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import ContactEmail from '@/components/common/ContactEmail'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'מדיניות פרטיות — תמתגילי',
   description: 'מדיניות הפרטיות של אתר תמתגילי - איסוף מידע, שימוש בעוגיות, זכויות הגולש.',
 }

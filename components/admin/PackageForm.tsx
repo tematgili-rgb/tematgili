@@ -260,7 +260,7 @@ export default function PackageForm({ initial, packageId }: Props) {
                         {p.name}
                       </p>
                       <p className="text-xs text-gray-500">
-                        החל מ-₪{p.startingPrice}
+                        ₪{p.startingPrice}
                       </p>
                     </div>
                   </label>

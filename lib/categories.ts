@@ -1,4 +1,4 @@
-import { getAllDocuments } from './db'
+import { fetchCollectionRest, getAllDocuments } from './db'
 import { PRODUCT_CATEGORIES } from './constants'
 import type { Category } from './types'
 
@@ -34,9 +34,13 @@ function builtIns(): MergedCategory[] {
 export async function getMergedCategories(): Promise<MergedCategory[]> {
   let fromDb: Category[] = []
   try {
-    fromDb = await getAllDocuments<Category>('categories')
+    fromDb = await fetchCollectionRest<Category>('categories')
   } catch {
-    fromDb = []
+    try {
+      fromDb = await getAllDocuments<Category>('categories')
+    } catch {
+      fromDb = []
+    }
   }
 
   const bySlug = new Map<string, MergedCategory>()
@@ -54,7 +58,13 @@ export async function getMergedCategories(): Promise<MergedCategory[]> {
     })
   }
 
-  return Array.from(bySlug.values()).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+  const RENAMED: Record<string, string> = {
+    'bottle-label': 'בקבוקים ממותגים',
+    'backdrop-sign': 'קירות מעוצבים',
+  }
+  return Array.from(bySlug.values())
+    .map((c) => (RENAMED[c.slug] ? { ...c, name: RENAMED[c.slug] } : c))
+    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
 }
 
 export function getBuiltInCategories(): MergedCategory[] {

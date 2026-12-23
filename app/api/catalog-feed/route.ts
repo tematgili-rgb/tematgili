@@ -5,7 +5,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tematgili.co.il'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
 function escapeXml(s: string): string {
   return String(s ?? '')

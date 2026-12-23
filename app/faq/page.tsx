@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/faq' },
   title: 'שאלות נפוצות — תמתגילי',
-  description: 'תשובות לשאלות נפוצות על מוצרי המיתוג, הזמנה מינימלית, זמני אספקה, התאמה אישית ועוד.',
+  description: 'תשובות לשאלות נפוצות על מוצרי המיתוג, בלי מינימום הזמנה בימי הולדת, זמני אספקה, התאמה אישית ועוד.',
 }
 
 const FAQ: { q: string; a: string }[] = [

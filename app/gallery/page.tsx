@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import GalleryClient, { GalleryItem } from '@/components/gallery/GalleryClient'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/gallery' },
   title: 'גלריית עבודות — תמתגילי',
   description: 'גלריית עבודות נבחרות של תמתגילי - מיתוג לאירועים ומתנות מותאמות אישית.',
 }

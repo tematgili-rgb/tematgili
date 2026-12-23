@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import ContactEmail from '@/components/common/ContactEmail'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/accessibility' },
   title: 'הצהרת נגישות — תמתגילי',
   description: 'הצהרת נגישות אתר תמתגילי - תאימות לתקן ת״י 5568 ו-WCAG 2.1 AA.',
 }

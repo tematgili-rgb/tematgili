@@ -26,6 +26,7 @@ export async function generateMetadata({
   const pkg = await fetchPackage(params.slug)
   if (!pkg) return { title: 'חבילה לא נמצאה' }
   return {
+    alternates: { canonical: `/packages/${pkg.slug}` },
     title: `${pkg.name} — תמתגילי`,
     description: pkg.description,
     openGraph: {
@@ -89,7 +90,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
 
             <div className="pb-4 border-b border-primary-soft">
               {pkg.startingPrice > 0 ? (
-                <span className="text-3xl font-black text-accent">החל מ-₪{pkg.startingPrice}</span>
+                <span className="text-3xl font-black text-accent">₪{pkg.startingPrice}</span>
               ) : (
                 <WhatsAppButton source="package_page" label="בניית מארז לפי תקציב בוואטסאפ" message={waMessage} className="h-12 text-base" />
               )}

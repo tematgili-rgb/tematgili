@@ -13,7 +13,7 @@ import type { Package } from '@/lib/types'
 export const metadata: Metadata = {
   alternates: { canonical: '/packages' },
   title: 'חבילות יום הולדת ומארזי מתנות לעובדים — תמתגילי',
-  description: 'חבילות יום הולדת ממותגות החל מ־21 ש״ח ומארזי מתנות לעובדים לפי תקציב, בעיצוב אישי ובמיתוג החברה. משלוח לכל הארץ.',
+  description: 'חבילות יום הולדת ממותגות ב־21, 28 ו־47 ש״ח ומארזי מתנות לעובדים לפי תקציב, בעיצוב אישי ובמיתוג החברה. משלוח לכל הארץ.',
 }
 
 export default async function PackagesPage() {
@@ -72,7 +72,7 @@ export default async function PackagesPage() {
                   )}
                   <div className="flex items-center justify-between pt-4 border-t border-primary-soft">
                     {pkg.startingPrice > 0 ? (
-                      <span className="text-lg font-bold text-accent">החל מ-₪{pkg.startingPrice}</span>
+                      <span className="text-lg font-bold text-accent">₪{pkg.startingPrice}</span>
                     ) : (
                       <WhatsAppButton source="packages_page" label="בניית מארז לפי תקציב בוואטסאפ" message={`היי! אני מתעניין/ת ב${pkg.name}. אשמח לבנות מארז לפי תקציב.`} />
                     )}

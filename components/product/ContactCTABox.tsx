@@ -8,7 +8,7 @@ interface Props {
   minQuantity?: number
 }
 
-export default function ContactCTABox({ productName, minQuantity }: Props) {
+export default function ContactCTABox({ productName }: Props) {
   const message = `היי! אני מתעניין/ת ב-"${productName}". אשמח לקבל פרטים והצעת מחיר.`
 
   return (
@@ -20,11 +20,7 @@ export default function ContactCTABox({ productName, minQuantity }: Props) {
         <p className="text-text-dark/80 mt-2 text-sm md:text-base">
           נחזור אליכם עם הצעת מחיר מותאמת אישית
         </p>
-        {minQuantity && minQuantity > 0 && (
-          <p className="text-xs text-text-dark/60 mt-2">
-            כמות מינימום להזמנה: {minQuantity} יח׳
-          </p>
-        )}
+        <p className="text-xs text-text-dark/60 mt-2">בלי מינימום הזמנה</p>
       </div>
       <div className="flex flex-col sm:flex-row gap-3">
         <WhatsAppButton

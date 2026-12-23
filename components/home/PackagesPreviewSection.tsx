@@ -56,7 +56,7 @@ export default async function PackagesPreviewSection() {
                 )}
                 <div className="flex items-center justify-between pt-4 border-t border-primary-soft">
                   {pkg.startingPrice > 0 ? (
-                    <span className="text-lg font-bold text-accent">החל מ-₪{pkg.startingPrice}</span>
+                    <span className="text-lg font-bold text-accent">₪{pkg.startingPrice}</span>
                   ) : (
                     <WhatsAppButton source="home_packages" label="לפי תקציב בוואטסאפ" message={`היי! אני מתעניין/ת ב${pkg.name}. אשמח לבנות מארז לפי תקציב.`} />
                   )}
