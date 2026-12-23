@@ -28,6 +28,9 @@ const nextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
   },
+  async redirects() {
+    return [{ source: '/about', destination: '/', permanent: true }]
+  },
   async headers() {
     return [
       {

@@ -28,7 +28,6 @@ const NAV_LINKS = [
   { href: '/products', label: 'מוצרים' },
   { href: '/packages', label: 'חבילות' },
   { href: '/gallery', label: 'גלריה' },
-  { href: '/about', label: 'אודות' },
   { href: '/contact', label: 'צור קשר' },
 ]
 
