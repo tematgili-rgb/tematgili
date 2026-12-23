@@ -30,6 +30,9 @@ export default function LeadFormInline({ source, productInterest, className, onS
   const [email, setEmail] = useState('')
   const [eventType, setEventType] = useState<string>('')
   const [message, setMessage] = useState('')
+  const [eventDate, setEventDate] = useState('')
+  const [quantity, setQuantity] = useState('')
+  const [privacy, setPrivacy] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -38,6 +41,10 @@ export default function LeadFormInline({ source, productInterest, className, onS
     setError(null)
     if (!name.trim() || !phone.trim()) {
       setError('יש למלא שם וטלפון')
+      return
+    }
+    if (!privacy) {
+      setError('יש לאשר את מדיניות הפרטיות כדי לשלוח')
       return
     }
     setSubmitting(true)
@@ -50,6 +57,9 @@ export default function LeadFormInline({ source, productInterest, className, onS
           phone,
           email: email || undefined,
           eventType: eventType || undefined,
+          eventDate: eventDate || undefined,
+          quantity: quantity ? Number(quantity) : undefined,
+          privacyConsent: privacy,
           message: message || undefined,
           productInterest,
           source,
@@ -124,6 +134,16 @@ export default function LeadFormInline({ source, productInterest, className, onS
           </Select>
         </div>
       </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="lead-event-date">תאריך האירוע</Label>
+          <Input id="lead-event-date" type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} />
+        </div>
+        <div>
+          <Label htmlFor="lead-quantity">כמות משוערת</Label>
+          <Input id="lead-quantity" type="number" min="1" inputMode="numeric" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+        </div>
+      </div>
       <div>
         <Label htmlFor="lead-message">הודעה</Label>
         <Textarea
@@ -133,6 +153,11 @@ export default function LeadFormInline({ source, productInterest, className, onS
           rows={4}
         />
       </div>
+
+      <label className="flex items-start gap-2 text-sm text-text-dark/80">
+        <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)} required className="mt-1 h-4 w-4 accent-[#DC4848]" />
+        <span>אני מאשר/ת שפרטיי יישמרו לצורך יצירת קשר לגבי הפנייה, לפי <a href="/privacy" className="underline">מדיניות הפרטיות</a>. *</span>
+      </label>
 
       {error && <p className="text-sm text-accent">{error}</p>}
 

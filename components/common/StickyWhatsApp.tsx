@@ -22,7 +22,7 @@ export default function StickyWhatsApp() {
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick('sticky_button')}
       aria-label="צרו קשר בוואטסאפ"
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center justify-center h-11 w-11 md:h-14 md:w-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
     >
       <MessageCircle className="h-7 w-7" />
     </a>

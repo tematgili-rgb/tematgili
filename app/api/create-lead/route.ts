@@ -75,6 +75,14 @@ export async function POST(req: NextRequest) {
       lead.productInterest = body.productInterest.trim()
     if (typeof body?.eventType === 'string' && body.eventType.trim())
       lead.eventType = body.eventType.trim()
+    if (body?.privacyConsent !== true) {
+      return NextResponse.json({ success: false, error: 'יש לאשר את מדיניות הפרטיות' }, { status: 400 })
+    }
+    lead.privacyConsent = true
+    if (typeof body?.eventDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.eventDate))
+      lead.eventDate = body.eventDate
+    if (typeof body?.quantity === 'number' && Number.isFinite(body.quantity) && body.quantity > 0)
+      lead.quantity = Math.floor(body.quantity)
     if (typeof body?.gclid === 'string' && body.gclid.trim()) lead.gclid = body.gclid.trim()
 
     const ref = await adminDb.collection('leads').add(lead)
@@ -96,6 +104,8 @@ export async function POST(req: NextRequest) {
               source: lead.source,
               productInterest: lead.productInterest,
               eventType: lead.eventType,
+              eventDate: lead.eventDate,
+              quantity: lead.quantity,
             },
           }),
         })

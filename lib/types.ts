@@ -117,6 +117,7 @@ export interface Package {
   startingPrice: number
   imageUrl: string
   includedProducts: string[]   // product IDs
+  includedItems?: string[]
   eventType?: string
   isActive: boolean
   sortOrder: number

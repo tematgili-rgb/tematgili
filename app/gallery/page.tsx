@@ -37,8 +37,14 @@ async function loadGallery(): Promise<GalleryItem[]> {
   return FALLBACK_IMAGES
 }
 
+const EVENT_EXAMPLES: GalleryItem[] = [
+  { id: 'bar-mitzvah-omer', url: '/gallery/bar-mitzvah-omer.jpg', alt: 'מארז בר מצווה של עומר רפאלי חוגג 13 עם שוקולדים ממותגים', category: undefined },
+  { id: 'bat-mitzvah-tehel', url: '/gallery/bat-mitzvah-tehel.jpg', alt: 'מזכרות בת מצווה של תהל', category: undefined },
+]
+
 export default async function GalleryPage() {
-  const items = await loadGallery()
+  const loaded = await loadGallery()
+  const items = [...EVENT_EXAMPLES, ...loaded.filter((i) => !EVENT_EXAMPLES.some((e) => e.url === i.url))]
   return (
     <div className="container mx-auto px-4 py-12 md:py-16">
       <header className="text-center mb-10">

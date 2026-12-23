@@ -388,6 +388,18 @@ function applyProductOverrides(product: Product): Product {
   return fixLeadTimeText(result)
 }
 
+const NIGHT_LAMP: Product = {
+  id: 'personal-night-lamp', slug: 'personal-night-lamp', category: 'gift-box',
+  name: 'מנורת לילה בעיצוב אישי',
+  shortDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+  longDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+  startingPrice: 30, pricePerUnit: 30, minQuantity: 1,
+  mainImageUrl: '/gallery/night-lamp-stitch.jpg', galleryUrls: ['/gallery/night-lamp-stitch.jpg'],
+  features: [CHARACTER_DESIGN_FEATURE, 'בלי מינימום הזמנה', 'הזמנה שבועיים מראש לפחות'],
+  occasions: ['birthday', 'school'], isActive: true, isFeatured: false, sortOrder: 999,
+  createdAt: new Date(),
+}
+
 export async function getActiveProducts(): Promise<Product[]> {
   const products = await withRestFallback<Product>(COLLECTIONS.products, () =>
     queryDocuments<Product>(
@@ -396,7 +408,8 @@ export async function getActiveProducts(): Promise<Product[]> {
       'sortOrder'
     )
   )
-  return products.map(applyProductOverrides)
+  const mapped = products.map(applyProductOverrides)
+  return mapped.some((p) => p.slug === NIGHT_LAMP.slug) ? mapped : [...mapped, NIGHT_LAMP]
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
@@ -419,6 +432,7 @@ async function getBySlugRestFirst<T extends { id: string; slug?: string }>(name:
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (slug === NIGHT_LAMP.slug) return NIGHT_LAMP
   const product = await getBySlugRestFirst<Product>(COLLECTIONS.products, slug)
   return product ? applyProductOverrides(product) : null
 }
@@ -470,6 +484,18 @@ export async function getImagesByCategory(
   )
 }
 
+const PACKAGE_OVERRIDES: Record<string, Partial<Package>> = {
+  'basic-birthday-package': { includedItems: ['מטבע שוקולד', 'חטיף ממותג', 'בועות סבון ממותגות'] },
+  'classic-birthday-package': { includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'מטבע שוקולד'] },
+  'premium-birthday-package': {
+    imageUrl: '/gallery/popcorn-box-spiderman.jpg',
+    includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'קופסת פופקורן ממותגת', 'בועות סבון ממותגות', 'כובע מסיבה ממותג'],
+  },
+}
+function applyPackageOverrides(pkg: Package): Package {
+  return fixLeadTimeText({ ...pkg, ...(PACKAGE_OVERRIDES[pkg.slug] || {}) })
+}
+
 export async function getActivePackages(): Promise<Package[]> {
   const packages = await withRestFallback<Package>(COLLECTIONS.packages, () =>
     queryDocuments<Package>(
@@ -478,12 +504,12 @@ export async function getActivePackages(): Promise<Package[]> {
       'sortOrder'
     )
   )
-  return packages.map(fixLeadTimeText)
+  return packages.map(applyPackageOverrides)
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
   const pkg = await getBySlugRestFirst<Package>(COLLECTIONS.packages, slug)
-  return pkg ? fixLeadTimeText(pkg) : null
+  return pkg ? applyPackageOverrides(pkg) : null
 }
 
 export async function getActiveCategories(): Promise<Category[]> {

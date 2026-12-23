@@ -90,13 +90,24 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
 
             <div className="pb-4 border-b border-primary-soft">
               {pkg.startingPrice > 0 ? (
-                <span className="text-3xl font-black text-accent">₪{pkg.startingPrice}</span>
+                <span className="text-3xl font-black text-accent">מחיר החבילה: {pkg.startingPrice} ש״ח</span>
               ) : (
                 <WhatsAppButton source="package_page" label="בניית מארז לפי תקציב בוואטסאפ" message={waMessage} className="h-12 text-base" />
               )}
             </div>
 
-            {includedProducts.length > 0 && (
+            {pkg.includedItems?.length ? (
+              <div>
+                <h2 className="font-bold text-text-dark mb-3">מה כלול בחבילה:</h2>
+                <ul className="space-y-2">
+                  {pkg.includedItems.map((item) => (
+                    <li key={item} className="flex items-center gap-2 rounded-2xl border-2 border-primary-soft p-3 font-medium text-text-dark">
+                      <span aria-hidden className="text-accent font-black">✓</span>{item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : includedProducts.length > 0 && (
               <div>
                 <h2 className="font-bold text-text-dark mb-3">מה כלול בחבילה:</h2>
                 <ul className="space-y-3">
