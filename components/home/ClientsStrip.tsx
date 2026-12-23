@@ -3,17 +3,18 @@ import Image from 'next/image'
 type Client = { name: string; logo?: string; styled?: string }
 const CLIENTS: Client[] = [
   { name: 'כללית מחוז דרום', logo: '/clients/clalit.png' },
-  { name: 'בית חולים אברבנאל', styled: 'text-blue-900' },
+  { name: 'בית חולים אברבנאל', logo: '/clients/abarbanel.png' },
   { name: 'בגירה מערכות', logo: '/clients/bagira.png' },
   { name: 'עיריית מעלה אדומים', logo: '/clients/maale-adumim.png' },
   { name: 'ישראל היום', logo: '/clients/israel-hayom.png' },
   { name: 'מקור ראשון', logo: '/clients/makor-rishon.png' },
-  { name: 'For Real', styled: 'text-pink-500 lowercase tracking-tight' },
+  { name: 'For Real', logo: '/clients/for-real.png' },
   { name: 'MASAV', logo: '/clients/masav.png' },
-  { name: 'MNS', styled: 'text-text-dark tracking-widest' },
+  { name: 'MNS', logo: '/clients/mns.jpg' },
   { name: 'Genpact', logo: '/clients/genpact.png' },
   { name: 'אגודת חינוך נהלל', styled: 'text-green-800' },
   { name: 'תיכון חוגים חיפה', logo: '/clients/hugim.png' },
+  { name: 'גן ארז', styled: 'text-green-700' },
 ]
 
 export default function ClientsStrip() {
