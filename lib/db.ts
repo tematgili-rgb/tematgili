@@ -372,9 +372,21 @@ function applyProductOverrides(product: Product): Product {
       galleryUrls: ['/gallery/popcorn-box-spiderman.jpg'],
     }
   }
-  const features = result.features || []
+  // "בלי מינימום הזמנה" already shows next to the price; keep the feature
+  // list free of repeats and make sure every product states the lead time.
+  const LEAD_TIME_FEATURE = 'הזמנה שבועיים מראש לפחות'
+  let features = Array.from(
+    new Set((result.features || []).filter((f) => f.trim() !== 'בלי מינימום הזמנה'))
+  )
   if (!features.includes(CHARACTER_DESIGN_FEATURE)) {
-    result = { ...result, features: [...features, CHARACTER_DESIGN_FEATURE] }
+    features = [...features, CHARACTER_DESIGN_FEATURE]
+  }
+  if (!features.some((f) => f.includes('שבועיים'))) {
+    features = [...features, LEAD_TIME_FEATURE]
+  }
+  result = { ...result, features }
+  if (result.longDescription && result.longDescription === result.shortDescription) {
+    result = { ...result, longDescription: '' }
   }
   return fixLeadTimeText(result)
 }
@@ -383,10 +395,10 @@ const NIGHT_LAMP: Product = {
   id: 'personal-night-lamp', slug: 'personal-night-lamp', category: 'gift-box',
   name: 'מנורת לילה בעיצוב אישי',
   shortDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
-  longDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+  longDescription: '',
   startingPrice: 35, pricePerUnit: 35, minQuantity: 1,
   mainImageUrl: '/gallery/night-lamp-stitch.jpg', galleryUrls: ['/gallery/night-lamp-stitch.jpg'],
-  features: [CHARACTER_DESIGN_FEATURE, 'בלי מינימום הזמנה', 'הזמנה שבועיים מראש לפחות'],
+  features: [CHARACTER_DESIGN_FEATURE, 'הזמנה שבועיים מראש לפחות'],
   occasions: ['birthday', 'school'], isActive: true, isFeatured: false, sortOrder: 999,
   createdAt: new Date(),
 }
