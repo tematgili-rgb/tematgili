@@ -98,7 +98,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
 
             {pkg.includedItems?.length ? (
               <div>
-                <h2 className="font-bold text-text-dark mb-3">מה כלול בחבילה:</h2>
+                <h2 className="font-bold text-text-dark mb-3">{pkg.startingPrice > 0 ? 'מה כלול בחבילה:' : 'מה אפשר לשלב במארז:'}</h2>
                 <ul className="space-y-2">
                   {pkg.includedItems.map((item) => (
                     <li key={item} className="flex items-center gap-2 rounded-2xl border-2 border-primary-soft p-3 font-medium text-text-dark">

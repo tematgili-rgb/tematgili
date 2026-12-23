@@ -38,8 +38,14 @@ export default function CookieConsent() {
     setVisible(false)
   }
 
+  const decline = () => {
+    try { localStorage.setItem(STORAGE_KEY, 'declined') } catch {}
+    setCookie(STORAGE_KEY, 'declined', 365)
+    setVisible(false)
+  }
+
   return (
-    <div className="fixed bottom-0 right-0 left-0 z-40 bg-primary-soft/90 backdrop-blur border-t-2 border-primary shadow-2xl p-4">
+    <div className="fixed bottom-36 right-4 left-4 sm:bottom-6 sm:right-24 sm:left-24 z-40 bg-primary-soft/95 backdrop-blur border-2 border-primary rounded-2xl shadow-2xl p-4">
       <div className="container mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="flex items-start gap-3 flex-1">
           <Cookie className="w-6 h-6 text-accent shrink-0 mt-0.5" aria-hidden />
@@ -50,9 +56,12 @@ export default function CookieConsent() {
             </Link>
           </p>
         </div>
-        <div className="flex justify-center w-full sm:w-auto sm:justify-start">
-          <Button onClick={accept} className="w-full bg-accent text-white hover:bg-accent/90">
+        <div className="flex gap-2 justify-center w-full sm:w-auto sm:justify-start">
+          <Button onClick={accept} className="flex-1 sm:flex-none bg-accent text-white hover:bg-accent/90">
             מאשר/ת ✨
+          </Button>
+          <Button onClick={decline} variant="outline" className="flex-1 sm:flex-none bg-white">
+            דחייה
           </Button>
         </div>
       </div>

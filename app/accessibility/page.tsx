@@ -42,17 +42,15 @@ export default function AccessibilityPage() {
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">פאנל הנגישות באתר</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            בכל עמוד באתר זמין פאנל נגישות (לחצן עגול בפינת המסך, או באמצעות צירוף המקשים
-            <span className="px-2 py-0.5 mx-1 bg-primary-soft rounded text-sm">Ctrl + U</span>)
-            המאפשר:
+            בכל עמוד באתר זמין פאנל נגישות (לחצן עגול בפינת המסך) המאפשר:
           </p>
           <ul className="list-disc pr-6 space-y-1 text-text-dark/85">
             <li>הגדלת גודל הטקסט.</li>
             <li>הקטנת גודל הטקסט.</li>
             <li>הפעלת מצב ניגודיות גבוהה.</li>
             <li>הדגשת קישורים.</li>
-            <li>עצירת אנימציות וסרטונים.</li>
-            <li>הגדלת רווחי טקסט וקריאוּת.</li>
+            <li>עצירת אנימציות.</li>
+            <li>היפוך צבעים, גופן קריא וסמן גדול.</li>
             <li>איפוס כל ההגדרות לברירת המחדל.</li>
           </ul>
         </section>
@@ -60,13 +58,13 @@ export default function AccessibilityPage() {
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">חלקים שאינם נגישים מלא</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            למרות מאמצינו, ייתכנו דפים או רכיבים בודדים שטרם הותאמו במלואם, בעיקר בתכנים מצולמים
-            (סרטונים מהרשתות החברתיות) ובמפת Google המוטמעת. אנו פועלות באופן שוטף לשיפור הנגישות.
+            למרות מאמצינו, ייתכנו דפים או רכיבים בודדים שטרם הותאמו במלואם, בעיקר בתמונות
+            של עבודות קודמות. אנו פועלים באופן שוטף לשיפור הנגישות.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-bold text-text-dark">פנייה ב-נושאי נגישות</h2>
+          <h2 className="text-xl font-bold text-text-dark">פנייה בנושאי נגישות</h2>
           <p className="text-text-dark/85 leading-relaxed">
             אם נתקלתם בקושי בנגישות, או יש לכם הצעות לשיפור - אנו נשמח לקבל פנייה.
           </p>

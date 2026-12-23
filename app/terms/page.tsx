@@ -69,8 +69,8 @@ export default function TermsPage() {
         <section className="space-y-3 mb-8">
           <h2 className="text-xl font-bold text-text-dark">7. שימוש בתמונות</h2>
           <p className="text-text-dark/85 leading-relaxed">
-            הלקוחה מאשרת לחברה להשתמש בתמונות העבודה הסופית לצרכים שיווקיים (אתר, רשתות חברתיות,
-            פורטפוליו) - אלא אם ביקשה אחרת בכתב בעת ההזמנה.
+            הלקוח מאשר לעסק להשתמש בתמונות העבודה הסופית לצרכים שיווקיים (אתר, רשתות חברתיות,
+            פורטפוליו) - אלא אם ביקש אחרת בכתב בעת ההזמנה.
           </p>
         </section>
 

@@ -40,8 +40,8 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute left-4 top-4 rounded-full opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary disabled:pointer-events-none">
-        <X className="h-4 w-4" />
+      <DialogPrimitive.Close className="absolute left-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-text-dark shadow-md ring-offset-background transition-opacity hover:bg-white focus:outline-none focus:ring-2 focus:ring-primary disabled:pointer-events-none">
+        <X className="h-5 w-5" />
         <span className="sr-only">סגור</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>

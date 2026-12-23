@@ -55,9 +55,9 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
   }
 
   const productUrl = `${SITE_URL}/products/${product.slug}`
-  const galleryImages = [product.mainImageUrl, ...(product.galleryUrls || [])].filter(
-    (u): u is string => Boolean(u)
-  )
+  const galleryImages = Array.from(
+    new Set([product.mainImageUrl, ...(product.galleryUrls || [])].filter(Boolean))
+  ) as string[]
   const categoryName =
     PRODUCT_CATEGORIES.find((c) => c.id === product.category)?.name || ''
 

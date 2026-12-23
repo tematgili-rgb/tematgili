@@ -308,6 +308,29 @@ export function fixLeadTimeText<T>(value: T): T {
 // Approved product content that lives in code until edited in the admin.
 const CHARACTER_DESIGN_FEATURE = 'ניתן לבחור עיצוב אישי בכל דמות'
 
+// Which event filters (/products?event=...) each product belongs to.
+// Firestore tagging was nearly empty (0 products for baby, 2 for business),
+// so event links from the homepage returned empty/near-empty lists.
+const PRODUCT_OCCASIONS: Record<string, string[]> = {
+  'branded-chocolate': ['birthday', 'baby', 'school', 'business', 'wedding', 'holidays'],
+  'branded-can-fillings': ['birthday', 'baby', 'business', 'wedding', 'holidays'],
+  'branded-snack-choice': ['birthday', 'baby', 'school', 'business', 'wedding', 'holidays'],
+  'branded-chocolate-wafer': ['birthday', 'baby', 'school', 'business', 'wedding', 'holidays'],
+  'pringles-shaker': ['birthday', 'school'],
+  'branded-pringles': ['birthday', 'school'],
+  'coloring-box': ['birthday', 'school'],
+  'coloring-book-colors': ['birthday', 'school'],
+  'coloring-book': ['birthday', 'school'],
+  'branded-piggy-bank': ['birthday', 'school', 'business', 'holidays'],
+  'branded-lunch-box': ['birthday', 'school', 'business', 'holidays'],
+  'branded-bottle': ['birthday', 'school', 'business', 'holidays'],
+  'branded-popcorn-box': ['birthday', 'baby', 'school'],
+  'branded-soap-bubbles': ['birthday', 'baby', 'school'],
+  'branded-party-hat': ['birthday', 'baby', 'school'],
+  'branded-marshmallow-spiral': ['birthday', 'baby', 'school', 'wedding'],
+  'branded-lollipop': ['birthday', 'baby', 'school', 'wedding'],
+}
+
 function applyProductOverrides(product: Product): Product {
   let result = product
   if (product.slug === 'branded-can-fillings') {
@@ -343,7 +366,7 @@ function applyProductOverrides(product: Product): Product {
     const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
     result = {
       ...product,
-      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg', '/gallery/branded-chocolate-israel-hayom.jpg', '/gallery/branded-chocolate-makor-rishon.jpg', '/gallery/branded-chocolate-masav.jpg'])),
+      galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg', '/gallery/branded-chocolate-israel-hayom.jpg', '/gallery/branded-chocolate-makor-rishon.jpg'])),
     }
   } else if (product.slug === 'branded-snack-choice') {
     // Gallery must show the snack itself, not the wafer photo.
@@ -365,6 +388,11 @@ function applyProductOverrides(product: Product): Product {
     // different product, so show the clean placeholder until a real photo
     // is uploaded in the admin (then remove the slug from this list).
     result = { ...product, mainImageUrl: '', galleryUrls: [] }
+  } else if (product.slug === 'branded-chocolate-wafer') {
+    result = {
+      ...product,
+      galleryUrls: [product.mainImageUrl, '/gallery/branded-wafer-pink-1.jpg', '/gallery/branded-wafer-pink-2.jpg'].filter(Boolean),
+    }
   } else if (product.slug === 'branded-popcorn-box') {
     result = {
       ...product,
@@ -385,21 +413,55 @@ function applyProductOverrides(product: Product): Product {
     features = [...features, LEAD_TIME_FEATURE]
   }
   result = { ...result, features }
-  if (result.longDescription && result.longDescription === result.shortDescription) {
-    result = { ...result, longDescription: '' }
+  if (PRODUCT_OCCASIONS[result.slug]) {
+    result = { ...result, occasions: PRODUCT_OCCASIONS[result.slug] }
   }
-  return fixLeadTimeText(result)
+  result = fixLeadTimeText(result)
+  // "בלי מינימום הזמנה" is stated once, next to the price; keep it out of
+  // the descriptions so it does not repeat three times on the page.
+  const stripNoMinimum = (s: string) =>
+    (s || '')
+      .replace(/,?\s*בלי מינימום הזמנה\./g, '.')
+      .replace(/\.\s*בלי מינימום הזמנה(?=\.|$)/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/\.\s*\./g, '.')
+      .trim()
+  result = {
+    ...result,
+    shortDescription: stripNoMinimum(result.shortDescription),
+    longDescription: stripNoMinimum(result.longDescription),
+  }
+  // Drop a long description that only repeats the short one, the feature
+  // list and the standard shipping/lead-time lines.
+  if (result.longDescription) {
+    const extra = result.longDescription
+      .split('.')
+      .map((s) => s.trim())
+      .filter(
+        (s) =>
+          s &&
+          !s.includes('הכול כלול במחיר') &&
+          !s.includes('משלוח לכל הארץ') &&
+          !s.includes('הנחת כמות') &&
+          !s.includes('בעיצוב אישי לפי קונספט ושם') &&
+          !s.includes('במיתוג לבחירה') &&
+          !s.includes('עם שם וקונספט אישי') &&
+          !result.shortDescription.includes(s)
+      )
+    result = { ...result, longDescription: extra.length ? `${extra.join('. ')}.` : '' }
+  }
+  return result
 }
 
 const NIGHT_LAMP: Product = {
   id: 'personal-night-lamp', slug: 'personal-night-lamp', category: 'gift-box',
   name: 'מנורת לילה בעיצוב אישי',
-  shortDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+  shortDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. הכול כלול במחיר, לא כולל משלוח.',
   longDescription: '',
   startingPrice: 35, pricePerUnit: 35, minQuantity: 1,
   mainImageUrl: '/gallery/night-lamp-stitch.jpg', galleryUrls: ['/gallery/night-lamp-stitch.jpg'],
   features: [CHARACTER_DESIGN_FEATURE, 'הזמנה שבועיים מראש לפחות'],
-  occasions: ['birthday', 'school'], isActive: true, isFeatured: false, sortOrder: 999,
+  occasions: ['birthday', 'school', 'business', 'holidays'], isActive: true, isFeatured: false, sortOrder: 999,
   createdAt: new Date(),
 }
 
@@ -488,6 +550,15 @@ export async function getImagesByCategory(
 }
 
 const PACKAGE_OVERRIDES: Record<string, Partial<Package>> = {
+  // Budget boxes are built per budget, not a fixed set of products.
+  'employee-gifts': {
+    includedProducts: [],
+    includedItems: [
+      'בניית מארז לפי תקציב וכמות',
+      'מיתוג חברה, לוגו או הקדשה אישית',
+      'שוקולד ממותג, פחית במגוון מילויים ומוצרים נוספים לבחירה',
+    ],
+  },
   'basic-birthday-package': { includedItems: ['מטבע שוקולד', 'חטיף ממותג', 'בועות סבון ממותגות'] },
   'classic-birthday-package': { imageUrl: '/gallery/gallery-16.jpg', includedItems: ['חוברת צביעה + צבעים', 'חטיף ממותג', 'מטבע שוקולד'] },
   'premium-birthday-package': {
@@ -499,6 +570,31 @@ function applyPackageOverrides(pkg: Package): Package {
   return fixLeadTimeText({ ...pkg, ...(PACKAGE_OVERRIDES[pkg.slug] || {}) })
 }
 
+// Bar/bat mitzvah boxes: no public price, built per budget on WhatsApp.
+// They live in code (like the night lamp) until created in the admin.
+const EXTRA_PACKAGES: Package[] = [
+  {
+    id: 'bar-mitzvah-package', slug: 'bar-mitzvah-package',
+    name: 'מארז בר מצווה בעיצוב אישי',
+    description:
+      'מארז בר מצווה בעיצוב אישי לפי שם וקונספט, עם שוקולדים ומוצרים ממותגים לבחירה. בניית מארז לפי תקציב וכמות בוואטסאפ. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+    startingPrice: 0, imageUrl: '/gallery/bar-mitzvah-omer.jpg',
+    includedProducts: [],
+    includedItems: ['עיצוב אישי לפי שם וקונספט', 'בניית מארז לפי תקציב וכמות', 'שוקולדים ומוצרים ממותגים לבחירה'],
+    eventType: 'bar-mitzvah', isActive: true, sortOrder: 90, createdAt: new Date(),
+  },
+  {
+    id: 'bat-mitzvah-package', slug: 'bat-mitzvah-package',
+    name: 'מזכרת בת מצווה בעיצוב אישי',
+    description:
+      'מזכרות בת מצווה בעיצוב אישי לפי שם וקונספט, עם מוצרים ממותגים לבחירה. בניית מארז לפי תקציב וכמות בוואטסאפ. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
+    startingPrice: 0, imageUrl: '/gallery/bat-mitzvah-tehel.jpg',
+    includedProducts: [],
+    includedItems: ['עיצוב אישי לפי שם וקונספט', 'בניית מארז לפי תקציב וכמות', 'מזכרות ומוצרים ממותגים לבחירה'],
+    eventType: 'bat-mitzvah', isActive: true, sortOrder: 91, createdAt: new Date(),
+  },
+]
+
 export async function getActivePackages(): Promise<Package[]> {
   const packages = await withRestFallback<Package>(COLLECTIONS.packages, () =>
     queryDocuments<Package>(
@@ -507,10 +603,14 @@ export async function getActivePackages(): Promise<Package[]> {
       'sortOrder'
     )
   )
-  return packages.map(applyPackageOverrides)
+  const mapped = packages.map(applyPackageOverrides)
+  const missing = EXTRA_PACKAGES.filter((e) => !mapped.some((p) => p.slug === e.slug))
+  return [...mapped, ...missing]
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
+  const extra = EXTRA_PACKAGES.find((p) => p.slug === slug)
+  if (extra) return extra
   const pkg = await getBySlugRestFirst<Package>(COLLECTIONS.packages, slug)
   return pkg ? applyPackageOverrides(pkg) : null
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { adminDb } from '@/lib/firebase-admin'
+import { getActiveProducts } from '@/lib/db'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -31,11 +31,8 @@ ${items}
 export async function GET() {
   let products: any[] = []
   try {
-    const snap = await adminDb
-      .collection('products')
-      .where('isActive', '==', true)
-      .get()
-    products = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    // Same overrides as the public site (approved copy, placeholder images).
+    products = (await getActiveProducts()).filter((p) => p.mainImageUrl)
   } catch (err) {
     console.error('[catalog-feed]', err)
     return new NextResponse(wrap(''), {
@@ -46,7 +43,7 @@ export async function GET() {
   const items = products
     .map((p) => {
       const link = `${SITE_URL}/products/${escapeXml(p.slug || p.id)}`
-      const image = escapeXml(p.mainImageUrl || '')
+      const image = escapeXml(p.mainImageUrl?.startsWith('http') ? p.mainImageUrl : `${SITE_URL}${p.mainImageUrl || ''}`)
       const price = `${Number(p.startingPrice || 0).toFixed(2)} ILS`
       return `    <item>
       <g:id>${escapeXml(p.id)}</g:id>

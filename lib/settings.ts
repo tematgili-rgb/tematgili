@@ -35,11 +35,18 @@ export const DEFAULT_RESOLVED_SETTINGS: ResolvedSettings = {
   heroTitle: 'מיתוג לאירועים ומתנות',
   heroSubtitle:
     'חוברות צביעה, עטיפות שוקולד, קופסאות פופקורן ועוד — כל מה שהופך את האירוע שלכם למיוחד, מודפס בהתאמה אישית.',
-  heroCtaPrimary: 'ראו את המוצרים',
-  heroCtaSecondary: 'חבילות מוכנות',
+  heroCtaPrimary: 'לקבלת הצעה בוואטסאפ',
+  heroCtaSecondary: 'לראות עבודות',
   ctaTitle: 'מוכנים להפוך את האירוע שלכם למיוחד?',
   ctaSubtitle: 'דברו איתנו ב-WhatsApp ונכין לכם הצעה מותאמת אישית',
   ctaButtonText: 'לכתוב לנו ב-WhatsApp',
+}
+
+function formatPhone(value: string): string {
+  const digits = value.replace(/\D/g, '')
+  return /^05\d{8}$/.test(digits)
+    ? `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`
+    : value
 }
 
 function pick(value: string | undefined | null, fallback: string): string {
@@ -52,8 +59,8 @@ export async function getResolvedSettings(): Promise<ResolvedSettings> {
     const s = await getSettings()
     if (!s) return DEFAULT_RESOLVED_SETTINGS
     return {
-      phone: pick(s.contactPhone, DEFAULT_RESOLVED_SETTINGS.phone),
-      whatsapp: pick(s.contactWhatsapp, DEFAULT_RESOLVED_SETTINGS.whatsapp),
+      phone: formatPhone(pick(s.contactPhone, DEFAULT_RESOLVED_SETTINGS.phone)),
+      whatsapp: CONTACT_INFO.whatsapp,
       email: pick(s.contactEmail, DEFAULT_RESOLVED_SETTINGS.email),
       instagramUrl: pick(s.instagramUrl, DEFAULT_RESOLVED_SETTINGS.instagramUrl),
       facebookUrl: pick(s.facebookUrl, DEFAULT_RESOLVED_SETTINGS.facebookUrl),

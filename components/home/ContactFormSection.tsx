@@ -12,7 +12,7 @@ export default function ContactFormSection() {
               השאירו פרטים — נחזור אליכם 💕
             </h2>
             <p className="text-text-dark/70 mt-2">
-              נציגה תיצור איתכם קשר תוך מספר שעות
+              נחזור אליכם בהקדם עם כל הפרטים
             </p>
           </div>
           <LeadFormInline source="home_form" />

@@ -99,10 +99,10 @@ export default async function HeroSection() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
               <Button asChild size="lg" className="bg-primary text-white font-bold hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-transform h-14 text-base shadow-lg shadow-primary/40">
-                <Link href="/products">{s.heroCtaPrimary}</Link>
+                <a href="https://wa.me/972524796726" target="_blank" rel="noopener noreferrer">{s.heroCtaPrimary}</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 text-base hover:scale-[1.02] active:scale-[0.98] transition-transform">
-                <Link href="/packages">{s.heroCtaSecondary}</Link>
+                <Link href="/gallery">{s.heroCtaSecondary}</Link>
               </Button>
             </div>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-2 text-sm text-text-dark/70">

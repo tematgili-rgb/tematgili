@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 
 interface Props {
   images: string[]
@@ -49,29 +49,34 @@ export default function ProductGallery({ images, productName }: Props) {
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        <Image
-          src={current}
-          alt={`${productName} ${activeIdx + 1}`}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-contain"
-          priority
-        />
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="absolute bottom-3 left-3 bg-white/90 hover:bg-white rounded-full p-2 shadow-md"
-          aria-label="הגדל תמונה"
+          className="absolute inset-0 block h-full w-full cursor-zoom-in"
+          aria-label={`הגדל תמונה: ${productName}`}
+        >
+          <Image
+            src={current}
+            alt={`${productName} ${activeIdx + 1}`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-contain"
+            priority
+          />
+        </button>
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 left-3 z-10 bg-white/90 rounded-full p-2.5 shadow-md pointer-events-none"
         >
           <Expand className="h-4 w-4 text-text-dark" />
-        </button>
+        </span>
         {safeImages.length > 1 && (
           <>
             <button
               type="button"
               onClick={prev}
               aria-label="תמונה קודמת"
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-5 w-5 text-text-dark" />
             </button>
@@ -79,7 +84,7 @@ export default function ProductGallery({ images, productName }: Props) {
               type="button"
               onClick={next}
               aria-label="תמונה הבאה"
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity"
             >
               <ChevronLeft className="h-5 w-5 text-text-dark" />
             </button>
@@ -87,6 +92,11 @@ export default function ProductGallery({ images, productName }: Props) {
         )}
       </div>
 
+      {safeImages.length > 1 && (
+        <p className="text-center text-sm text-text-dark/60" aria-live="polite">
+          תמונה {activeIdx + 1} מתוך {safeImages.length}
+        </p>
+      )}
       {safeImages.length > 1 && (
         <div className="grid grid-cols-5 gap-2">
           {safeImages.map((url, idx) => (
@@ -113,6 +123,7 @@ export default function ProductGallery({ images, productName }: Props) {
 
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="w-[96vw] max-w-5xl max-h-[94dvh] p-0 border-0 bg-transparent shadow-none">
+          <DialogTitle className="sr-only">{productName}</DialogTitle>
           <div
             className="relative aspect-square max-h-[94dvh] w-full bg-black rounded-2xl overflow-hidden"
             onTouchStart={onTouchStart}

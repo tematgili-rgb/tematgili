@@ -15,6 +15,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
   const router = useRouter()
   const searchParams = useSearchParams()
   const selectedCategory = searchParams.get('category') || undefined
+  const selectedEvent = searchParams.get('event') || undefined
   const { isAdmin } = useAuth()
 
   const [products, setProducts] = useState<Product[]>(initialProducts)
@@ -47,9 +48,10 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
   const filtered = useMemo(() => {
     return products.filter((p) => {
       if (selectedCategory && p.category !== (selectedCategory as ProductCategoryId)) return false
+      if (selectedEvent && !(p.occasions || []).includes(selectedEvent)) return false
       return true
     })
-  }, [products, selectedCategory])
+  }, [products, selectedCategory, selectedEvent])
 
   const updateParam = (key: string, value: string | undefined) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -99,13 +101,22 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
           </p>
         </div>
 
-        <div className="mb-8 md:hidden">
+        <div className="mb-8">
           <ProductFiltersBar
-            categories={PRODUCT_CATEGORIES.map((c) => ({ id: c.id, name: c.name, icon: c.icon }))}
+            categories={PRODUCT_CATEGORIES.filter((c) => products.some((p) => p.category === c.id)).map((c) => ({ id: c.id, name: c.name, icon: c.icon }))}
             selectedCategory={selectedCategory}
             onCategoryChange={(v) => updateParam('category', v)}
           />
         </div>
+
+        {selectedEvent && !loading && (
+          <p className="mb-6 text-center text-text-dark/70">
+            מוצגים {filtered.length} מוצרים המתאימים לאירוע שבחרתם.{' '}
+            <button type="button" onClick={() => updateParam('event', undefined)} className="font-bold text-accent underline">
+              הצגת כל המוצרים
+            </button>
+          </p>
+        )}
 
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -132,7 +143,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
         ) : (
           <div className="text-center py-16 bg-white rounded-2xl border-2 border-primary-soft">
             <div className="text-5xl mb-4">🔍</div>
-            <h3 className="text-xl font-bold text-text-dark">לא מצאנו מוצרים בקטגוריה הזו</h3>
+            <h3 className="text-xl font-bold text-text-dark">לא מצאנו מוצרים בסינון הזה</h3>
             <p className="text-text-dark/70 mt-2">
               נסו לשנות את הסינון או צרו איתנו קשר ונכין לכם פתרון מותאם
             </p>

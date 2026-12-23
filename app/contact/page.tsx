@@ -27,17 +27,12 @@ export default function ContactPage() {
         <div className="space-y-6">
           <ContactDetails />
 
-          <div className="bg-white rounded-2xl p-2 border-2 border-primary-soft shadow-sm overflow-hidden">
-            <iframe
-              src="https://www.google.com/maps?q=Israel&output=embed"
-              width="100%"
-              height="280"
-              loading="lazy"
-              className="rounded-xl block"
-              title="מפה - תמתגילי"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="bg-primary-soft/60 rounded-2xl p-6 md:p-8 border-2 border-primary-soft shadow-sm">
+            <h2 className="text-xl font-bold mb-3 text-text-dark">משלוח לכל הארץ</h2>
+            <p className="text-text-dark/80 leading-relaxed">
+              מספקים לכל הארץ, בהזמנה של שבועיים מראש לפחות. אין קבלת קהל במקום —
+              ההזמנה מתבצעת בוואטסאפ או בטופס שבאתר.
+            </p>
           </div>
         </div>
       </div>

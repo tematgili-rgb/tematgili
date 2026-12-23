@@ -20,7 +20,6 @@ export default function ContactCTABox({ productName }: Props) {
         <p className="text-text-dark/80 mt-2 text-sm md:text-base">
           נחזור אליכם עם הצעת מחיר מותאמת אישית
         </p>
-        <p className="text-xs text-text-dark/60 mt-2">בלי מינימום הזמנה</p>
       </div>
       <div className="flex flex-col sm:flex-row gap-3">
         <WhatsAppButton

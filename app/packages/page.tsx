@@ -67,10 +67,10 @@ export default async function PackagesPage() {
                   {pkg.description && (
                     <p className="text-sm text-text-dark/70">{pkg.description}</p>
                   )}
-                  {(pkg.includedItems?.length || pkg.includedProducts?.length || 0) > 0 && (
+                  {(pkg.startingPrice > 0 ? (pkg.includedItems?.length || pkg.includedProducts?.length || 0) > 0 : true) && (
                     <p className="text-sm text-text-dark/70 flex items-center gap-2 flex-1">
                       <Check className="h-4 w-4 text-accent shrink-0" />
-                      <span>כוללת {pkg.includedItems?.length || pkg.includedProducts.length} מוצרים</span>
+                      <span>{pkg.startingPrice > 0 ? `כוללת ${pkg.includedItems?.length || pkg.includedProducts.length} מוצרים` : 'בניית מארז לפי תקציב וכמות'}</span>
                     </p>
                   )}
                   {pkg.startingPrice <= 0 && (

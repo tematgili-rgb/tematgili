@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import GalleryClient, { GalleryItem } from '@/components/gallery/GalleryClient'
+import { staticImagesFor } from '@/lib/staticImages'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/gallery' },
@@ -7,15 +10,11 @@ export const metadata: Metadata = {
   description: 'גלריית עבודות נבחרות של תמתגילי - מיתוג לאירועים ומתנות מותאמות אישית.',
 }
 
-const FALLBACK_GALLERY = Array.from({ length: 26 }, (_, i) => {
-  const num = String(i + 1).padStart(2, '0')
-  return `/gallery/gallery-${num}.jpg`
-})
-
-const FALLBACK_IMAGES: GalleryItem[] = FALLBACK_GALLERY.map((url, i) => ({
-  id: `gallery-${String(i + 1).padStart(2, '0')}`,
-  url,
-  alt: `עבודה ${i + 1}`,
+// All approved local gallery photos (the siteImages collection is empty).
+const FALLBACK_IMAGES: GalleryItem[] = staticImagesFor('gallery').map((img) => ({
+  id: img.id,
+  url: img.imageUrl,
+  alt: img.name,
   category: undefined,
 }))
 
