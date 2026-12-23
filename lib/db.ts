@@ -393,7 +393,7 @@ const NIGHT_LAMP: Product = {
   name: 'מנורת לילה בעיצוב אישי',
   shortDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
   longDescription: 'מנורת לילה בעיצוב אישי לפי שם ודמות לבחירה. בלי מינימום הזמנה. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ, הזמנה שבועיים מראש לפחות.',
-  startingPrice: 30, pricePerUnit: 30, minQuantity: 1,
+  startingPrice: 35, pricePerUnit: 35, minQuantity: 1,
   mainImageUrl: '/gallery/night-lamp-stitch.jpg', galleryUrls: ['/gallery/night-lamp-stitch.jpg'],
   features: [CHARACTER_DESIGN_FEATURE, 'בלי מינימום הזמנה', 'הזמנה שבועיים מראש לפחות'],
   occasions: ['birthday', 'school'], isActive: true, isFeatured: false, sortOrder: 999,

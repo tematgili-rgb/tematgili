@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-type Client = { name: string; logo?: string; styled?: string }
+type Client = { name: string; logo?: string; styled?: string; caption?: boolean }
 const CLIENTS: Client[] = [
   { name: 'כללית מחוז דרום', logo: '/clients/clalit.png' },
   { name: 'בית חולים אברבנאל', logo: '/clients/abarbanel.png' },
@@ -15,6 +15,9 @@ const CLIENTS: Client[] = [
   { name: 'אגודת חינוך נהלל', styled: 'text-green-800' },
   { name: 'תיכון חוגים חיפה', logo: '/clients/hugim.png' },
   { name: 'גן ארז', styled: 'text-green-700' },
+  { name: 'עיריית נהריה', logo: '/clients/nahariya.png', caption: true },
+  { name: 'משרד החינוך מחוז חיפה', logo: '/clients/education-haifa.png', caption: true },
+  { name: 'מועצה מקומית אבן יהודה', logo: '/clients/even-yehuda.png', caption: true },
 ]
 
 export default function ClientsStrip() {
@@ -34,6 +37,7 @@ export default function ClientsStrip() {
               ) : (
                 <span className={`flex h-14 items-center text-center text-xl font-black leading-tight ${client.styled || 'text-text-dark'}`}>{client.name}</span>
               )}
+              {client.caption && <span className="text-center text-sm font-bold text-text-dark">{client.name}</span>}
             </li>
           ))}
         </ul>

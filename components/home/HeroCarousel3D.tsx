@@ -2,10 +2,24 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { getCarouselItems } from '@/lib/db'
 import type { CarouselItem } from '@/lib/types'
 
 const ROTATE_MS = 3500
+
+function hrefForItem(item: CarouselItem): string {
+  const tag = item.tag.trim()
+  const image = item.imageUrl.toLowerCase()
+  if (tag.includes('חטיף') || image.includes('snack')) return '/products/branded-snack-choice'
+  if (tag.includes('שוקולד') || image.includes('chocolate')) return '/products/branded-chocolate'
+  if (tag.includes('פופקורן') || image.includes('packaging')) return '/products/branded-popcorn-box'
+  if (tag.includes('צביעה') || image.includes('coloring')) return '/products/coloring-book-colors'
+  if (tag.includes('לאנץ') || image.includes('bundle')) return '/products/branded-lunch-box'
+  if (tag.includes('פחית') || tag.includes('פחיות') || image.includes('jar')) return '/products/branded-can-fillings'
+  if (tag.includes('בועות') || image.includes('bubbles')) return '/products/branded-soap-bubbles'
+  return '/products'
+}
 
 export default function HeroCarousel3D() {
   const [items, setItems] = useState<CarouselItem[]>([])
@@ -241,7 +255,7 @@ export default function HeroCarousel3D() {
               tabIndex={isActive ? -1 : 0}
               onClick={isActive ? undefined : () => goTo(i)}
               onKeyDown={isActive ? undefined : (e) => onCardKeyDown(e, i)}
-              className={`absolute top-1/2 left-1/2 w-[260px] h-[340px] md:w-[320px] md:h-[420px] lg:w-[400px] lg:h-[520px] flex items-center justify-center ${isActive ? '' : 'cursor-pointer'}`}
+              className={`absolute top-1/2 left-1/2 w-[260px] h-[340px] md:w-[320px] md:h-[420px] lg:w-[400px] lg:h-[520px] flex items-center justify-center cursor-pointer`}
               style={{ ...transformFor(slot), transformStyle: 'preserve-3d', willChange: 'transform, opacity' }}
             >
               {isActive && (
@@ -250,28 +264,28 @@ export default function HeroCarousel3D() {
                   className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[80%] h-6 bg-black/15 blur-xl rounded-full"
                 />
               )}
-              <Image
-                src={item.imageUrl}
-                alt={item.tag}
-                width={600}
-                height={600}
-                priority={i === 0}
-                sizes="(max-width: 768px) 260px, (max-width: 1024px) 320px, 400px"
-                className={`relative w-full h-full object-contain ${isActive ? 'drop-shadow-2xl' : 'drop-shadow-lg'}`}
-              />
+              {isActive ? (
+                <Link href={hrefForItem(item)} aria-label={`למוצר ${item.tag}`} className="relative block w-full h-full">
+                  <Image src={item.imageUrl} alt={item.tag} width={600} height={600} priority={i === 0} sizes="(max-width: 768px) 260px, (max-width: 1024px) 320px, 400px" className="relative w-full h-full object-contain drop-shadow-2xl" />
+                </Link>
+              ) : (
+                <Image src={item.imageUrl} alt={item.tag} width={600} height={600} priority={i === 0} sizes="(max-width: 768px) 260px, (max-width: 1024px) 320px, 400px" className="relative w-full h-full object-contain drop-shadow-lg" />
+              )}
             </div>
           )
         })}
       </div>
 
       {items.map((item, i) => (
-        <div
+        <Link
           key={`label-${item.id}`}
+          href={hrefForItem(item)}
           aria-hidden={i !== active}
+          tabIndex={i === active ? 0 : -1}
           className={`absolute bottom-8 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur text-text-dark text-sm font-semibold shadow-md transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         >
           {item.tag}
-        </div>
+        </Link>
       ))}
 
       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2">
