@@ -8,6 +8,7 @@ import WhatsAppButton from '@/components/common/WhatsAppButton'
 import PhoneButton from '@/components/common/PhoneButton'
 import { getPackageBySlug, getActiveProducts } from '@/lib/db'
 import type { Product } from '@/lib/types'
+import { PACKAGE_SEO_COPY } from '@/lib/seo-copy'
 
 async function fetchPackage(slug: string) {
   try {
@@ -30,6 +31,7 @@ export async function generateMetadata({
     title: `${pkg.name} — תמתגילי`,
     description: pkg.description,
     openGraph: {
+      url: `/packages/${pkg.slug}`,
       title: pkg.name,
       description: pkg.description,
       images: pkg.imageUrl ? [pkg.imageUrl] : [],
@@ -135,6 +137,13 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {PACKAGE_SEO_COPY[pkg.slug] && (
+              <div>
+                <h2 className="font-bold text-text-dark mb-2">למי זה מתאים?</h2>
+                <p className="text-text-dark/80 leading-relaxed">{PACKAGE_SEO_COPY[pkg.slug]}</p>
               </div>
             )}
 

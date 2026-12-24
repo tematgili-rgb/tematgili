@@ -10,6 +10,7 @@ import CategoryPill from '@/components/product/CategoryPill'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import { getProductBySlug, getApprovedReviewsByCategory } from '@/lib/db'
 import { PRODUCT_CATEGORIES } from '@/lib/constants'
+import { PRODUCT_SEO_COPY } from '@/lib/seo-copy'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
@@ -36,6 +37,7 @@ export async function generateMetadata({
     title: `${product.name} — תמתגילי`,
     description: product.shortDescription,
     openGraph: {
+      url: `/products/${product.slug}`,
       title: product.name,
       description: product.shortDescription,
       images: product.mainImageUrl ? [product.mainImageUrl] : [],
@@ -159,6 +161,13 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 <p className="text-text-dark/80 whitespace-pre-line leading-relaxed">
                   {product.longDescription}
                 </p>
+              </div>
+            )}
+
+            {PRODUCT_SEO_COPY[product.slug] && (
+              <div>
+                <h2 className="font-bold text-text-dark mb-2">למי זה מתאים?</h2>
+                <p className="text-text-dark/80 leading-relaxed">{PRODUCT_SEO_COPY[product.slug]}</p>
               </div>
             )}
 

@@ -41,7 +41,6 @@ export const metadata: Metadata = {
       'מוצרי מיתוג מודפסים בהתאמה אישית: חוברות צביעה, עטיפות שוקולד, קופסאות פופקורן, כובעי מסיבה ועוד',
     locale: 'he_IL',
     type: 'website',
-    url: SITE_URL,
     siteName: 'תמתגילי',
   },
 }

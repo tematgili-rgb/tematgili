@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map((p) => ({
-    url: `${SITE_URL}${p}`,
+    url: p === '/' ? SITE_URL : `${SITE_URL}${p}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: p === '/' ? 1 : 0.7,

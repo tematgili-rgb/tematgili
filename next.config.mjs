@@ -29,7 +29,15 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: '/about', destination: '/', permanent: true }]
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'tematgili.com' }],
+        destination: 'https://www.tematgili.com/:path*',
+        permanent: true,
+      },
+      { source: '/about', destination: '/', permanent: true },
+    ]
   },
   async headers() {
     return [
