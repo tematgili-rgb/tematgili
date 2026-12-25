@@ -23,6 +23,20 @@ const EMPLOYEE_GIFT_ITEMS: CarouselItem[] = [
     order: 101,
     createdAt: new Date(0),
   },
+  {
+    id: 'employee-packages-box-1',
+    imageUrl: '/gallery/employee-box-1.jpg',
+    tag: 'מארזים לעובדים',
+    order: 102,
+    createdAt: new Date(0),
+  },
+  {
+    id: 'employee-packages-box-3',
+    imageUrl: '/gallery/employee-box-3.jpg',
+    tag: 'מארזים לעובדים',
+    order: 103,
+    createdAt: new Date(0),
+  },
 ]
 
 function hrefForItem(item: CarouselItem): string {
