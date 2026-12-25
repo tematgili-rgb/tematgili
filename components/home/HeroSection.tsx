@@ -1,143 +1,134 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { BriefcaseBusiness, CakeSlice, Heart, MessageCircle, PackageCheck, Truck } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { SITE_NAME } from '@/lib/constants'
+import { getResolvedSettings } from '@/lib/settings'
+import HeroCarousel3D from './HeroCarousel3D'
 
-const cards = [
-  {
-    badge: 'עם שם ותמונה של הילד',
-    title: 'ימי הולדת',
-    text: 'שם ותמונת הילד על כל מוצר, כדי שכל ילד ירגיש מיוחד',
-    button: 'למארזי יום הולדת',
-    href: '/birthday-branded-packages',
-    image: '/gallery/branded-lunch-box.jpg',
-    alt: 'לאנץ׳ בוקס ליום הולדת עם דמות ילדה',
-    icon: CakeSlice,
-    buttonClass: 'bg-[#b94a5f] hover:bg-[#a63e52]',
-  },
-  {
-    badge: 'לוגו והקדשה אישית',
-    title: 'מתנות לעובדים',
-    text: 'לוגו והקדשה אישית לפי תקציב',
-    button: 'למתנות לעסקים',
-    href: '/employee-gifts',
-    image: '/gallery/employee-box-1.jpg',
-    alt: 'מארז מתנה ממותג לעובדים',
-    icon: BriefcaseBusiness,
-    buttonClass: 'bg-neutral-900 hover:bg-neutral-700',
-  },
-]
+const HIGHLIGHT_WORD = 'למיוחד'
 
-const benefits = [
-  { icon: Truck, title: 'משלוח', text: 'לכל הארץ' },
-  { icon: PackageCheck, title: 'הזמנה', text: 'שבועיים מראש' },
-  { icon: Heart, title: 'בלי', text: 'מינימום הזמנה' },
-]
-
-export default function HeroSection() {
+function renderSubtitle(subtitle: string) {
+  const idx = subtitle.indexOf(HIGHLIGHT_WORD)
+  if (idx === -1) return subtitle
   return (
-    <section className="relative overflow-hidden bg-[#fffaf7]">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-[#f7cbd3]/70 blur-3xl" />
-        <div className="absolute top-1/3 -left-32 h-96 w-96 rounded-full bg-[#f9e3d8]/80 blur-3xl" />
-        <div className="absolute -bottom-40 right-1/4 h-[28rem] w-[28rem] rounded-full bg-[#f6d7de]/60 blur-3xl" />
-        <span className="absolute left-[12%] top-24 h-1.5 w-1.5 rounded-full bg-[#c9a45c]/70" />
-        <span className="absolute right-[18%] top-40 h-2 w-2 rounded-full bg-[#e8a7b4]/70" />
-        <span className="absolute bottom-32 left-[24%] h-1.5 w-1.5 rounded-full bg-[#c9a45c]/60" />
-      </div>
+    <>
+      {subtitle.slice(0, idx)}
+      <span className="font-display text-primary text-2xl md:text-3xl [-webkit-text-stroke:5px_white] [paint-order:stroke_fill]">
+        {HIGHLIGHT_WORD}
+      </span>
+      {subtitle.slice(idx + HIGHLIGHT_WORD.length)}
+    </>
+  )
+}
 
-      <div className="container relative mx-auto px-4 pb-12 pt-5 md:pb-16 lg:pb-20">
-        <div className="mx-auto max-w-3xl text-center">
+export default async function HeroSection() {
+  const s = await getResolvedSettings()
+  return (
+    <section className="relative bg-white bg-gradient-to-bl from-primary-soft/40 to-cream/40 overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        {/* Large soft blobs */}
+        <div className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-primary/40 blur-3xl animate-blob-slow" />
+        <div className="absolute top-1/3 -left-32 w-[360px] h-[360px] rounded-full bg-cream/70 blur-3xl animate-blob-slower" />
+        <div className="absolute -bottom-32 right-1/4 w-[480px] h-[480px] rounded-full bg-primary-soft/60 blur-3xl animate-blob-slow [animation-delay:-6s]" />
+
+        {/* Confetti dots */}
+        <span className="absolute top-12 left-[14%] w-2 h-2 rounded-full bg-primary/70 animate-float-a" />
+        <span className="absolute top-24 left-[38%] w-1.5 h-1.5 rounded-full bg-accent/60 animate-float-b" />
+        <span className="absolute top-[18%] right-[28%] w-2.5 h-2.5 rounded-full bg-twine/60 animate-float-c" />
+        <span className="absolute top-[38%] right-[8%] w-1.5 h-1.5 rounded-full bg-primary/60 animate-float-a" />
+        <span className="absolute bottom-[22%] left-[10%] w-2 h-2 rounded-full bg-cream animate-float-b" />
+        <span className="absolute bottom-[14%] left-1/2 w-1.5 h-1.5 rounded-full bg-accent/50 animate-float-c" />
+        <span className="absolute bottom-[30%] right-[20%] w-2 h-2 rounded-full bg-primary-soft animate-float-a" />
+        <span className="absolute top-[55%] left-1/3 w-1 h-1 rounded-full bg-twine/70 animate-float-b" />
+
+        {/* Twinkling sparkles */}
+        <svg className="absolute top-[10%] right-[12%] w-6 h-6 text-primary animate-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+        <svg className="absolute top-[42%] left-[18%] w-4 h-4 text-accent animate-twinkle [animation-delay:-1.2s]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+        <svg className="absolute bottom-[18%] right-[35%] w-5 h-5 text-twine animate-twinkle [animation-delay:-2.5s]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+        <svg className="absolute top-[68%] right-[5%] w-3 h-3 text-primary animate-twinkle [animation-delay:-0.6s]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+
+        {/* Drifting bubbles */}
+        <span className="absolute bottom-0 left-[20%] w-4 h-4 rounded-full bg-primary/40 animate-bubble-up" />
+        <span className="absolute bottom-0 left-[55%] w-3 h-3 rounded-full bg-cream/70 animate-bubble-up [animation-delay:-4s]" />
+        <span className="absolute bottom-0 left-[82%] w-5 h-5 rounded-full bg-primary-soft animate-bubble-up [animation-delay:-7s]" />
+
+        {/* Grain texture overlay (very subtle) */}
+        <div
+          className="absolute inset-0 opacity-[0.04] mix-blend-multiply"
+          style={{
+            backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`,
+          }}
+        />
+      </div>
+      <div className="container mx-auto px-4 pt-5 pb-12 md:pb-20 lg:pb-28 relative">
+        <div className="lg:hidden flex justify-center mb-0">
           <Image
             src="/logo.png"
             alt={SITE_NAME}
             width={918}
             height={314}
             priority
-            className="mx-auto h-24 w-auto sm:h-28 lg:h-32"
+            className="h-24 sm:h-28 w-auto [filter:drop-shadow(0_0_18px_rgba(255,235,240,0.95))_drop-shadow(0_0_42px_rgba(244,168,184,0.55))]"
           />
-          <h1 className="mt-2 text-4xl font-black leading-[1.12] text-neutral-900 md:text-6xl">
-            <span className="block text-[#b94a5f]">מתנות ממותגות</span>
-            <span className="block">לכל אירוע</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-neutral-700 md:text-xl md:leading-8">
-            מארזים אישיים עם שם, תמונה ולוגו, בדיוק כמו שדמיינתם
-          </p>
         </div>
-
-        <div className="mx-auto mt-8 grid max-w-6xl gap-5 lg:grid-cols-2">
-          {cards.map((card) => {
-            const Icon = card.icon
-            return (
-              <article
-                key={card.title}
-                className="overflow-hidden rounded-[2rem] border border-[#f0d5da] bg-white/75 shadow-[0_18px_50px_rgba(185,74,95,0.12)] backdrop-blur"
-              >
-                <div className="grid min-h-[280px] grid-cols-2 items-stretch sm:min-h-[320px]">
-                  <div className="relative m-3 overflow-hidden rounded-[1.5rem] bg-[#fff7f3] sm:m-4">
-                    <Image
-                      src={card.image}
-                      alt={card.alt}
-                      fill
-                      priority={card.title === 'ימי הולדת'}
-                      sizes="(max-width: 1024px) 45vw, 280px"
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center py-5 pe-4 ps-1 text-right sm:pe-6">
-                    <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#fbe9ed] px-3 py-1 text-xs font-bold text-[#9c3f52] sm:text-sm">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      {card.badge}
-                    </span>
-                    <h2 className="text-2xl font-black leading-tight text-neutral-900 sm:text-4xl">
-                      {card.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-6 text-neutral-700 sm:text-lg sm:leading-7">
-                      {card.text}
-                    </p>
-                    <Link
-                      href={card.href}
-                      className={`mt-5 inline-flex min-h-12 items-center justify-center rounded-full px-4 text-sm font-black text-white shadow-lg transition hover:scale-[1.02] active:scale-[0.98] sm:px-6 sm:text-base ${card.buttonClass}`}
-                    >
-                      {card.button}
-                    </Link>
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16 items-center">
+          <div className="text-center lg:text-right space-y-6 order-2 lg:order-1">
+            <div className="mt-6 md:mt-0 inline-flex items-center gap-2.5 md:gap-2 px-4 md:px-3 py-2 md:py-1.5 rounded-full bg-white/80 border border-primary text-text-dark text-base md:text-sm font-semibold shadow-sm animate-fade-in">
+              <span className="relative flex h-2.5 w-2.5 md:h-2 md:w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 md:h-2 md:w-2 bg-accent" />
+              </span>
+              {s.heroBadge}
+            </div>
+            <h1 className="leading-tight text-text-dark">
+              <span className="sr-only">{SITE_NAME}</span>
+              <Image
+                src="/logo.png"
+                alt={SITE_NAME}
+                width={918}
+                height={314}
+                priority
+                className="hidden mx-auto lg:mx-0 lg:me-auto lg:block h-24 md:h-28 lg:h-32 w-auto [filter:drop-shadow(0_0_18px_rgba(255,235,240,0.95))_drop-shadow(0_0_42px_rgba(244,168,184,0.55))]"
+              />
+              <span className="block text-primary mt-3 text-4xl md:text-5xl lg:text-6xl break-words leading-[1.15] font-black text-center lg:text-right [-webkit-text-stroke:5px_white] [paint-order:stroke_fill]">
+                {s.heroTitle}
+              </span>
+            </h1>
+            <p className="text-lg md:text-xl text-text-dark/80 max-w-xl mx-auto lg:mx-0">
+              {renderSubtitle(s.heroSubtitle)}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+              <Button asChild size="lg" className="bg-primary text-white font-bold hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-transform h-14 text-base shadow-lg shadow-primary/40">
+                <a href="https://wa.me/972524796726" target="_blank" rel="noopener noreferrer">{s.heroCtaPrimary}</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-14 text-base hover:scale-[1.02] active:scale-[0.98] transition-transform">
+                <Link href="/gallery">{s.heroCtaSecondary}</Link>
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-2 text-sm text-text-dark/70">
+              <div className="flex items-center gap-2">
+                <div className="flex text-yellow-400 text-base leading-none" aria-label="דירוג 5 מתוך 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                 </div>
-              </article>
-            )
-          })}
-        </div>
-
-        <div className="mx-auto mt-5 grid max-w-4xl grid-cols-3 overflow-hidden rounded-[1.75rem] border border-[#f0d5da] bg-white/80 shadow-sm">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon
-            return (
-              <div
-                key={benefit.title}
-                className={`flex flex-col items-center px-2 py-4 text-center sm:py-5 ${index > 0 ? 'border-r border-[#f0d5da]' : ''}`}
-              >
-                <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#fbe9ed] text-[#b94a5f]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <strong className="text-sm text-neutral-900 sm:text-base">{benefit.title}</strong>
-                <span className="text-xs text-neutral-600 sm:text-sm">{benefit.text}</span>
+                <span>עיצוב אישי לכל אירוע</span>
               </div>
-            )
-          })}
-        </div>
+              <div className="flex items-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true" />
+                <span>הזמנה שבועיים מראש לפחות</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span aria-hidden="true">🇮🇱</span>
+                <span>משלוח לכל הארץ</span>
+              </div>
+            </div>
+          </div>
 
-        <a
-          href="https://wa.me/972524796726"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto mt-5 flex min-h-16 max-w-2xl items-center justify-center gap-3 rounded-full bg-[#22b85c] px-6 text-center text-white shadow-[0_16px_35px_rgba(34,184,92,0.28)] transition hover:scale-[1.01] active:scale-[0.99]"
-        >
-          <MessageCircle className="h-7 w-7 shrink-0" aria-hidden="true" />
-          <span>
-            <strong className="block text-lg leading-6 sm:text-xl">דברו איתנו בוואטסאפ</strong>
-            <span className="block text-xs sm:text-sm">נשמח לעזור לכם למתג את האירוע הבא</span>
-          </span>
-        </a>
+          <div className="order-1 lg:order-2 lg:overflow-visible lg:relative lg:w-[130%] lg:translate-x-[12%] lg:-mx-[15%] lg:pointer-events-none">
+            <div className="lg:pointer-events-auto">
+              <HeroCarousel3D />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
