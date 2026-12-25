@@ -9,6 +9,9 @@ import PhoneButton from '@/components/common/PhoneButton'
 import { getPackageBySlug, getActiveProducts } from '@/lib/db'
 import type { Product } from '@/lib/types'
 import { PACKAGE_SEO_COPY } from '@/lib/seo-copy'
+import { googleProductCategory, merchantOfferPolicies } from '@/lib/product-schema'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
 async function fetchPackage(slug: string) {
   try {
@@ -52,9 +55,37 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
     .filter((p): p is Product => p !== undefined)
 
   const waMessage = `היי! אני מתעניין/ת בחבילה "${pkg.name}". אשמח לקבל פרטים נוספים.`
+  const packageUrl = `${SITE_URL}/packages/${pkg.slug}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: pkg.name,
+    description: pkg.description,
+    image: pkg.imageUrl
+      ? [pkg.imageUrl.startsWith('http') ? pkg.imageUrl : `${SITE_URL}${pkg.imageUrl.startsWith('/') ? '' : '/'}${pkg.imageUrl}`]
+      : [],
+    category: googleProductCategory('gift-box'),
+    brand: { '@type': 'Brand', name: 'תמתגילי' },
+    ...(pkg.startingPrice > 0
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'ILS',
+            price: pkg.startingPrice,
+            availability: 'https://schema.org/InStock',
+            url: packageUrl,
+            ...merchantOfferPolicies(),
+          },
+        }
+      : {}),
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-4 py-6">
         <Breadcrumbs
           items={[

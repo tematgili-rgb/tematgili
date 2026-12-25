@@ -9,8 +9,8 @@ import ProductShareButtons from '@/components/product/ProductShareButtons'
 import CategoryPill from '@/components/product/CategoryPill'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import { getProductBySlug, getApprovedReviewsByCategory } from '@/lib/db'
-import { PRODUCT_CATEGORIES } from '@/lib/constants'
 import { PRODUCT_SEO_COPY } from '@/lib/seo-copy'
+import { googleProductCategory, merchantOfferPolicies } from '@/lib/product-schema'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tematgili.com'
 
@@ -60,23 +60,23 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
   const galleryImages = Array.from(
     new Set([product.mainImageUrl, ...(product.galleryUrls || [])].filter(Boolean))
   ) as string[]
-  const categoryName =
-    PRODUCT_CATEGORIES.find((c) => c.id === product.category)?.name || ''
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.shortDescription,
-    image: galleryImages,
-    category: categoryName,
+    image: galleryImages.map((image) =>
+      image.startsWith('http') ? image : `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}`
+    ),
+    category: googleProductCategory(product.category),
     brand: { '@type': 'Brand', name: 'תמתגילי' },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'ILS',
-      price: product.startingPrice,
+      price: product.pricePerUnit || product.startingPrice,
       availability: 'https://schema.org/InStock',
       url: productUrl,
+      ...merchantOfferPolicies(),
     },
   }
 
