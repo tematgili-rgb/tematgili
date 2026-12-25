@@ -467,17 +467,14 @@ const NIGHT_LAMP: Product = {
 
 const PJ_MASK_PACKAGE: Product = {
   id: 'pj-mask-birthday-package', slug: 'pj-mask-birthday-package', category: 'gift-box',
-  name: 'מארז כוח פיג׳י חוברת צביעה+צבעים+מרשמלו ספירלה+וופל שוקולד',
-  shortDescription: 'מארז יום הולדת בעיצוב אישי. מכיל חוברת צביעה, צבעים, מרשמלו ספירלה וופל שוקולד. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ.',
+  name: 'מארז יום הולדת בעיצוב אישי',
+  shortDescription: 'מכיל: חוברת צביעה, צבעים, מרשמלו ספירלה ווופל שוקולד. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ.',
   longDescription: '',
   startingPrice: 29, pricePerUnit: 29, minQuantity: 1,
   mainImageUrl: '/gallery/pj-mask-birthday-package.jpg',
   galleryUrls: ['/gallery/pj-mask-birthday-package.jpg'],
   features: [
-    'מכיל חוברת צביעה',
-    'מכיל צבעים',
-    'מכיל מרשמלו ספירלה',
-    'מכיל וופל שוקולד',
+    'מכיל: חוברת צביעה, צבעים, מרשמלו ספירלה ווופל שוקולד',
     CHARACTER_DESIGN_FEATURE,
     'הזמנה שבועיים מראש לפחות',
   ],

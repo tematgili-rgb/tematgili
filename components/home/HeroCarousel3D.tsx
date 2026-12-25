@@ -40,7 +40,7 @@ const EMPLOYEE_GIFT_ITEMS: CarouselItem[] = [
   {
     id: 'pj-mask-birthday-package',
     imageUrl: '/gallery/pj-mask-birthday-package.jpg',
-    tag: 'מארז יום הולדת',
+    tag: 'מארז יום הולדת בעיצוב אישי',
     order: 104,
     createdAt: new Date(0),
   },
