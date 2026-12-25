@@ -8,9 +8,27 @@ import type { CarouselItem } from '@/lib/types'
 
 const ROTATE_MS = 3500
 
+const EMPLOYEE_GIFT_ITEMS: CarouselItem[] = [
+  {
+    id: 'employee-gifts-box',
+    imageUrl: '/gallery/employee-gift-box.jpg',
+    tag: 'מתנות לעובדים',
+    order: 100,
+    createdAt: new Date(0),
+  },
+  {
+    id: 'employee-gifts-purim-box',
+    imageUrl: '/gallery/purim-employee-box.jpg',
+    tag: 'מתנות לעובדים',
+    order: 101,
+    createdAt: new Date(0),
+  },
+]
+
 function hrefForItem(item: CarouselItem): string {
   const tag = item.tag.trim()
   const image = item.imageUrl.toLowerCase()
+  if (tag.includes('עובדים') || image.includes('employee')) return '/employee-gifts'
   if (tag.includes('חטיף') || image.includes('snack')) return '/products/branded-snack-choice'
   if (tag.includes('שוקולד') || image.includes('chocolate')) return '/products/branded-chocolate'
   if (tag.includes('פופקורן') || image.includes('packaging')) return '/products/branded-popcorn-box'
@@ -33,8 +51,14 @@ export default function HeroCarousel3D() {
 
   useEffect(() => {
     getCarouselItems()
-      .then((list) => setItems(list))
-      .catch(() => setItems([]))
+      .then((list) => {
+        const existingImages = new Set(list.map((item) => item.imageUrl))
+        const employeeItems = EMPLOYEE_GIFT_ITEMS.filter(
+          (item) => !existingImages.has(item.imageUrl),
+        )
+        setItems([...list, ...employeeItems])
+      })
+      .catch(() => setItems(EMPLOYEE_GIFT_ITEMS))
       .finally(() => setLoaded(true))
   }, [])
 
