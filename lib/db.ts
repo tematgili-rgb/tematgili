@@ -465,6 +465,28 @@ const NIGHT_LAMP: Product = {
   createdAt: new Date(),
 }
 
+const PJ_MASK_PACKAGE: Product = {
+  id: 'pj-mask-birthday-package', slug: 'pj-mask-birthday-package', category: 'gift-box',
+  name: 'מארז כוח פיג׳י חוברת צביעה+צבעים+מרשמלו ספירלה+וופל שוקולד',
+  shortDescription: 'מארז יום הולדת בעיצוב אישי. מכיל חוברת צביעה, צבעים, מרשמלו ספירלה וופל שוקולד. הכול כלול במחיר, לא כולל משלוח. משלוח לכל הארץ.',
+  longDescription: '',
+  startingPrice: 29, pricePerUnit: 29, minQuantity: 1,
+  mainImageUrl: '/gallery/pj-mask-birthday-package.jpg',
+  galleryUrls: ['/gallery/pj-mask-birthday-package.jpg'],
+  features: [
+    'מכיל חוברת צביעה',
+    'מכיל צבעים',
+    'מכיל מרשמלו ספירלה',
+    'מכיל וופל שוקולד',
+    CHARACTER_DESIGN_FEATURE,
+    'הזמנה שבועיים מראש לפחות',
+  ],
+  occasions: ['birthday', 'school'], isActive: true, isFeatured: false, sortOrder: 25,
+  createdAt: new Date(),
+}
+
+const EXTRA_PRODUCTS: Product[] = [NIGHT_LAMP, PJ_MASK_PACKAGE]
+
 export async function getActiveProducts(): Promise<Product[]> {
   const products = await withRestFallback<Product>(COLLECTIONS.products, () =>
     queryDocuments<Product>(
@@ -474,7 +496,8 @@ export async function getActiveProducts(): Promise<Product[]> {
     )
   )
   const mapped = products.map(applyProductOverrides)
-  return mapped.some((p) => p.slug === NIGHT_LAMP.slug) ? mapped : [...mapped, NIGHT_LAMP]
+  const missing = EXTRA_PRODUCTS.filter((extra) => !mapped.some((p) => p.slug === extra.slug))
+  return [...mapped, ...missing].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
@@ -497,7 +520,8 @@ async function getBySlugRestFirst<T extends { id: string; slug?: string }>(name:
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (slug === NIGHT_LAMP.slug) return NIGHT_LAMP
+  const extra = EXTRA_PRODUCTS.find((product) => product.slug === slug)
+  if (extra) return extra
   const product = await getBySlugRestFirst<Product>(COLLECTIONS.products, slug)
   return product ? applyProductOverrides(product) : null
 }

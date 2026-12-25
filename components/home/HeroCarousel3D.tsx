@@ -37,11 +37,19 @@ const EMPLOYEE_GIFT_ITEMS: CarouselItem[] = [
     order: 103,
     createdAt: new Date(0),
   },
+  {
+    id: 'pj-mask-birthday-package',
+    imageUrl: '/gallery/pj-mask-birthday-package.jpg',
+    tag: 'מארז יום הולדת',
+    order: 104,
+    createdAt: new Date(0),
+  },
 ]
 
 function hrefForItem(item: CarouselItem): string {
   const tag = item.tag.trim()
   const image = item.imageUrl.toLowerCase()
+  if (image.includes('pj-mask-birthday-package')) return '/products/pj-mask-birthday-package'
   if (tag.includes('עובדים') || image.includes('employee')) return '/employee-gifts'
   if (tag.includes('חטיף') || image.includes('snack')) return '/products/branded-snack-choice'
   if (tag.includes('שוקולד') || image.includes('chocolate')) return '/products/branded-chocolate'
