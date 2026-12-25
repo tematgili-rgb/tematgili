@@ -16,9 +16,8 @@ const ContactFormSection = nextDynamic(() => import('@/components/home/ContactFo
   ssr: false,
 })
 
-// Render at request time so admin edits in Firestore (categories, event
-// types, carousel, hero/CTA settings) reflect immediately without a redeploy.
-export const dynamic = 'force-dynamic'
+// Cache the homepage briefly so it loads fast; admin edits appear within a minute.
+export const revalidate = 60
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.tematgili.com/' },
