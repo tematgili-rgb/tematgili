@@ -62,8 +62,8 @@ function hrefForItem(item: CarouselItem): string {
 }
 
 export default function HeroCarousel3D() {
-  const [items, setItems] = useState<CarouselItem[]>([])
-  const [loaded, setLoaded] = useState(false)
+  const [items, setItems] = useState<CarouselItem[]>(EMPLOYEE_GIFT_ITEMS)
+  const [loaded, setLoaded] = useState(true)
   const [active, setActive] = useState(0)
   const [reduced, setReduced] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
