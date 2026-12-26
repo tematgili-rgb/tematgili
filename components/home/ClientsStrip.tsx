@@ -22,6 +22,7 @@ const CLIENTS: Client[] = [
   { name: 'משרד החינוך מחוז חיפה', logo: '/clients/education-haifa.png' },
   { name: 'מועצה מקומית אבן יהודה', logo: '/clients/even-yehuda.png' },
   { name: 'קק״ל — קרן קימת לישראל', logo: '/clients/kkl.jpg' },
+  { name: 'בית ספר בסמת חיפה', logo: '/clients/basmat.png' },
 ]
 
 const ROTATE_MS = 2800
