@@ -10,7 +10,7 @@ type Payload =
   | { type: 'new_lead'; data: Parameters<typeof newLeadEmail>[0] }
   | { type: 'lead_confirmation'; data: { name: string; email: string } }
 
-const FROM = 'תמתגילי <noreply@tematgili.co.il>'
+const FROM = process.env.RESEND_FROM || 'תמתגילי <onboarding@resend.dev>'
 const ADMIN_TO = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'tematgili@gmail.com'
 
 export async function POST(req: NextRequest) {
