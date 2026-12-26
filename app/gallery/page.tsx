@@ -36,12 +36,11 @@ async function loadGallery(): Promise<GalleryItem[]> {
   return FALLBACK_IMAGES
 }
 
-const EVENT_EXAMPLES: GalleryItem[] = [
-  { id: 'bar-mitzvah-omer', url: '/gallery/bar-mitzvah-omer.jpg', alt: 'מארז בר מצווה של עומר רפאלי חוגג 13 עם שוקולדים ממותגים', category: undefined },
-]
+const EVENT_EXAMPLES: GalleryItem[] = []
 
 // Blurry / washed-out / near-duplicate shots kept out of the gallery grid.
 const EXCLUDED_URLS = new Set([
+  '/gallery/bar-mitzvah-omer.jpg',
   '/gallery/bat-mitzvah-tehel.jpg',
   '/gallery/gallery-22.jpg',
   '/gallery/gallery-07.jpg',
