@@ -60,7 +60,7 @@ export default async function GalleryPage() {
   return (
     <div className="bg-[#FFFAF7]"><div className="container mx-auto px-4 py-12 md:py-16">
       <header className="text-center mb-10">
-        <h1 className="text-3xl md:text-5xl font-bold font-display text-text-dark mb-3">גלריית עבודות</h1>
+        <h1 className="text-3xl md:text-5xl font-bold font-display text-text-dark mb-3">גלריה</h1>
         <p className="text-text-dark/70 max-w-2xl mx-auto">
           הצצה לעבודות נבחרות שיצרנו ללקוחות שלנו. לחצו על תמונה להגדלה.
         </p>

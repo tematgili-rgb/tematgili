@@ -120,16 +120,17 @@ export default function LeadFormInline({ source, productInterest, className, onS
         </div>
         <div>
           <Label htmlFor="lead-event-type">סוג אירוע</Label>
-          <Select value={eventType} onValueChange={(v) => setEventType(v)}>
-            <SelectTrigger id="lead-event-type">
+          <Select dir="rtl" value={eventType} onValueChange={(v) => setEventType(v)}>
+            <SelectTrigger id="lead-event-type" className="text-right [&>span]:text-right">
               <SelectValue placeholder="בחרו אירוע" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent dir="rtl" className="text-right">
               {EVENT_TYPES.map((opt) => (
                 <SelectItem key={opt.id} value={opt.id}>
                   {opt.emoji} {opt.name}
                 </SelectItem>
               ))}
+              <SelectItem value="other">✨ אחר</SelectItem>
             </SelectContent>
           </Select>
         </div>
