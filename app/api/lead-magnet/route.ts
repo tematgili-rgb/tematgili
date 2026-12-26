@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminDb } from '@/lib/firebase-admin'
-import { FieldValue } from 'firebase-admin/firestore'
+import { saveLead } from '@/lib/save-lead'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -37,14 +36,13 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    await adminDb.collection('leads').add({
+    await saveLead({
       name,
       email,
       phone: '',
       source: 'lead_magnet',
       message: `הוריד מדריך: ${MAGNETS[magnet]}`,
       status: 'new',
-      createdAt: FieldValue.serverTimestamp(),
     })
   } catch (err) {
     console.error('[lead-magnet] firestore error', err)

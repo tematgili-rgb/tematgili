@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminDb } from '@/lib/firebase-admin'
-import { FieldValue } from 'firebase-admin/firestore'
+import { saveLead } from '@/lib/save-lead'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -67,7 +66,6 @@ export async function POST(req: NextRequest) {
       phone,
       source: typeof body?.source === 'string' ? body.source : 'home_form',
       status: 'new',
-      createdAt: FieldValue.serverTimestamp(),
     }
     if (typeof body?.email === 'string' && body.email.trim()) lead.email = body.email.trim()
     if (typeof body?.message === 'string' && body.message.trim()) lead.message = body.message.trim()
@@ -85,7 +83,7 @@ export async function POST(req: NextRequest) {
       lead.quantity = Math.floor(body.quantity)
     if (typeof body?.gclid === 'string' && body.gclid.trim()) lead.gclid = body.gclid.trim()
 
-    const ref = await adminDb.collection('leads').add(lead)
+    const leadId = await saveLead(lead)
 
     // Fire-and-forget: notify admin via /api/send-email
     const origin = req.nextUrl.origin
@@ -118,7 +116,7 @@ export async function POST(req: NextRequest) {
           await fetch(`${origin}/api/lead-webhook`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: ref.id, ...lead, createdAt: new Date().toISOString() }),
+            body: JSON.stringify({ id: leadId, ...lead, createdAt: new Date().toISOString() }),
           })
         } catch (err) {
           console.error('[create-lead] webhook failed', err)
@@ -127,7 +125,7 @@ export async function POST(req: NextRequest) {
     }
     void fireForget()
 
-    return NextResponse.json({ success: true, id: ref.id })
+    return NextResponse.json({ success: true, id: leadId })
   } catch (err) {
     console.error('[create-lead] error', err)
     return NextResponse.json(
