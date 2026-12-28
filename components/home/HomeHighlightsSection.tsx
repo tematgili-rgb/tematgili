@@ -39,6 +39,15 @@ export default function HomeHighlightsSection() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+export function HomeHighlightsBottom() {
+  return (
+    <section className="bg-white py-14">
+      <div className="container mx-auto px-4 space-y-14">
         <div className="motion-signature" data-scroll-reveal data-motion="signature" aria-label="יתרונות תמתגילי">
           <div className="motion-signature-ring" aria-hidden="true" />
           <div className="motion-signature-center">

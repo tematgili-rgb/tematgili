@@ -6,7 +6,7 @@ import EventTypesSection from '@/components/home/EventTypesSection'
 import ProductsShowcase from '@/components/home/ProductsShowcase'
 import PackagesPreviewSection from '@/components/home/PackagesPreviewSection'
 import GalleryStrip from '@/components/home/GalleryStrip'
-import HomeHighlightsSection from '@/components/home/HomeHighlightsSection'
+import HomeHighlightsSection, { HomeHighlightsBottom } from '@/components/home/HomeHighlightsSection'
 import ClientsStrip from '@/components/home/ClientsStrip'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import FinalCTASection from '@/components/home/FinalCTASection'
@@ -45,31 +45,34 @@ export default function HomePage() {
         <div className="order-1">
           <HeroSection />
         </div>
-        <div className="order-5" data-scroll-reveal data-motion="events">
+        <div className="order-7" data-scroll-reveal data-motion="events">
           <EventTypesSection />
         </div>
-        <div className="order-4" data-scroll-reveal data-motion="products">
+        <div className="order-6" data-scroll-reveal data-motion="products">
           <ProductsShowcase />
         </div>
-        <div className="order-6" data-scroll-reveal data-motion="packages">
+        <div className="order-8" data-scroll-reveal data-motion="packages">
           <PackagesPreviewSection />
         </div>
         <div className="order-2">
           <HomeHighlightsSection />
         </div>
-        <div className="order-3" data-scroll-reveal data-motion="gallery">
+        <div className="order-5" data-scroll-reveal data-motion="gallery">
           <GalleryStrip />
         </div>
-        <div className="order-7">
+        <div className="order-3">
           <ClientsStrip />
         </div>
-        <div className="order-8" data-scroll-reveal data-motion="testimonials">
+        <div className="order-4">
+          <HomeHighlightsBottom />
+        </div>
+        <div className="order-9" data-scroll-reveal data-motion="testimonials">
           <TestimonialsSection />
         </div>
-        <div className="order-9" data-scroll-reveal data-motion="contact">
+        <div className="order-10" data-scroll-reveal data-motion="contact">
           <ContactFormSection />
         </div>
-        <div className="order-10" data-scroll-reveal data-motion="final">
+        <div className="order-11" data-scroll-reveal data-motion="final">
           <FinalCTASection />
         </div>
       </div>
