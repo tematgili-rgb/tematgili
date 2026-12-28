@@ -10,6 +10,7 @@ import HomeHighlightsSection from '@/components/home/HomeHighlightsSection'
 import ClientsStrip from '@/components/home/ClientsStrip'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import FinalCTASection from '@/components/home/FinalCTASection'
+import ScrollMotion from '@/components/home/ScrollMotion'
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/constants'
 
 const ContactFormSection = nextDynamic(() => import('@/components/home/ContactFormSection'), {
@@ -39,35 +40,36 @@ export default function HomePage() {
   return (
     <>
       <ConfettiBalloons />
+      <ScrollMotion />
       <div className="flex flex-col">
         <div className="order-1">
           <HeroSection />
         </div>
-        <div className="order-5">
+        <div className="order-5" data-scroll-reveal>
           <EventTypesSection />
         </div>
-        <div className="order-4">
+        <div className="order-4" data-scroll-reveal>
           <ProductsShowcase />
         </div>
-        <div className="order-6">
+        <div className="order-6" data-scroll-reveal>
           <PackagesPreviewSection />
         </div>
         <div className="order-2">
           <HomeHighlightsSection />
         </div>
-        <div className="order-3">
+        <div className="order-3" data-scroll-reveal>
           <GalleryStrip />
         </div>
         <div className="order-7">
           <ClientsStrip />
         </div>
-        <div className="order-8">
+        <div className="order-8" data-scroll-reveal>
           <TestimonialsSection />
         </div>
-        <div className="order-9">
+        <div className="order-9" data-scroll-reveal>
           <ContactFormSection />
         </div>
-        <div className="order-10">
+        <div className="order-10" data-scroll-reveal>
           <FinalCTASection />
         </div>
       </div>
