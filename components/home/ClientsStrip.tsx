@@ -29,9 +29,12 @@ const ROTATE_MS = 2800
 
 export default function ClientsStrip() {
   const [active, setActive] = useState(0)
+  const [labelActive, setLabelActive] = useState(0)
+  const [labelVisible, setLabelVisible] = useState(true)
   const [reduced, setReduced] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const labelInitializedRef = useRef(false)
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const N = CLIENTS.length
 
@@ -66,6 +69,31 @@ export default function ClientsStrip() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, N])
+
+  useEffect(() => {
+    if (!labelInitializedRef.current) {
+      labelInitializedRef.current = true
+      setLabelActive(active)
+      setLabelVisible(true)
+      return
+    }
+
+    if (reduced) {
+      setLabelActive(active)
+      setLabelVisible(true)
+      return
+    }
+
+    // Keep the previous label until the incoming logo is close to center,
+    // so a screenshot mid-transition never pairs one logo with another name.
+    setLabelVisible(false)
+    const timer = window.setTimeout(() => {
+      setLabelActive(active)
+      setLabelVisible(true)
+    }, 430)
+
+    return () => window.clearTimeout(timer)
+  }, [active, reduced])
 
   const goTo = (index: number) => {
     setActive(index)
@@ -181,8 +209,15 @@ export default function ClientsStrip() {
           })}
         </div>
 
-        <div className="absolute bottom-10 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-5 py-2 text-sm font-bold text-text-dark shadow-md backdrop-blur">
-          {CLIENTS[active].name}
+        <div
+          className="absolute bottom-10 left-1/2 z-40 whitespace-nowrap rounded-full bg-white/95 px-5 py-2 text-sm font-bold text-text-dark shadow-md backdrop-blur transition-[opacity,transform] duration-200 ease-out"
+          style={{
+            opacity: labelVisible ? 1 : 0,
+            transform: `translate(-50%, ${labelVisible ? '0' : '4px'})`,
+          }}
+          aria-hidden={!labelVisible}
+        >
+          {CLIENTS[labelActive].name}
         </div>
 
         <div className="absolute bottom-2 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5" aria-label="בחירת לקוח">
@@ -198,7 +233,7 @@ export default function ClientsStrip() {
           ))}
         </div>
         <div className="sr-only" aria-live="polite">
-          לקוח {active + 1} מתוך {N}: {CLIENTS[active].name}
+          לקוח {labelActive + 1} מתוך {N}: {CLIENTS[labelActive].name}
         </div>
       </div>
     </section>
