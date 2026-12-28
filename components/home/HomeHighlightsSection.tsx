@@ -17,7 +17,7 @@ export default function HomeHighlightsSection() {
   return (
     <section className="bg-white py-14">
       <div className="container mx-auto px-4 space-y-14">
-        <div data-scroll-reveal>
+        <div data-scroll-reveal data-motion="paths">
           <h2 className="text-3xl font-black text-center text-text-dark">למי אנחנו ממתגים?</h2>
           <div className="grid md:grid-cols-3 gap-5 mt-7">
             {paths.map((p) => (
@@ -28,7 +28,7 @@ export default function HomeHighlightsSection() {
             ))}
           </div>
         </div>
-        <div data-scroll-reveal>
+        <div data-scroll-reveal data-motion="favorites">
           <h2 className="text-3xl font-black text-center text-text-dark">המוצרים האהובים</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
             {favorites.map((p) => (
@@ -39,7 +39,23 @@ export default function HomeHighlightsSection() {
             ))}
           </div>
         </div>
-        <div className="grid lg:grid-cols-2 gap-5" data-scroll-reveal>
+        <div className="motion-signature" data-scroll-reveal data-motion="signature" aria-label="יתרונות תמתגילי">
+          <div className="motion-signature-ring" aria-hidden="true" />
+          <div className="motion-signature-center">
+            <Image
+              src="/gallery/branded-chocolate.jpg"
+              alt="שוקולד עלית ממותג בעיצוב אישי"
+              fill
+              className="object-contain"
+              sizes="(max-width: 768px) 190px, 260px"
+            />
+          </div>
+          <span className="motion-chip motion-chip-top">עיצוב אישי</span>
+          <span className="motion-chip motion-chip-right">בלי מינימום הזמנה</span>
+          <span className="motion-chip motion-chip-left">משלוח לכל הארץ</span>
+          <span className="motion-chip motion-chip-bottom">הזמנה שבועיים מראש</span>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-5" data-scroll-reveal data-motion="how">
           <div className="rounded-3xl bg-primary-soft/50 p-6">
             <h2 className="text-2xl font-black text-text-dark">איך זה עובד?</h2>
             <ol className="mt-4 space-y-3 text-text-dark/80 list-decimal pr-5">
