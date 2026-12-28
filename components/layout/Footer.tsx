@@ -41,7 +41,7 @@ const LEGAL_LINKS = [
 export default function Footer() {
   const settings = useResolvedSettings()
   return (
-    <footer className="bg-text-dark text-white py-12">
+    <footer className="bg-text-dark text-white pt-12 pb-24 md:py-12">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
           <Link href="/" className="inline-block bg-white rounded-2xl p-3 mb-2" aria-label="תמתגילי - עמוד הבית">

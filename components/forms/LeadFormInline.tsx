@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,6 +25,7 @@ interface Props {
 
 export default function LeadFormInline({ source, productInterest, className, onSuccess }: Props) {
   const router = useRouter()
+  const formRef = useRef<HTMLFormElement>(null)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -35,6 +36,20 @@ export default function LeadFormInline({ source, productInterest, className, onS
   const [privacy, setPrivacy] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const form = formRef.current
+    if (!form || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => document.body.classList.toggle('lead-form-in-view', entry.isIntersecting),
+      { threshold: 0.12 }
+    )
+    observer.observe(form)
+    return () => {
+      observer.disconnect()
+      document.body.classList.remove('lead-form-in-view')
+    }
+  }, [])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -88,7 +103,7 @@ export default function LeadFormInline({ source, productInterest, className, onS
   }
 
   return (
-    <form onSubmit={submit} className={['space-y-4', className || ''].join(' ')}>
+    <form ref={formRef} onSubmit={submit} className={['space-y-4', className || ''].join(' ')}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <Label htmlFor="lead-name">שם מלא *</Label>
@@ -136,11 +151,17 @@ export default function LeadFormInline({ source, productInterest, className, onS
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+        <div className="min-w-0">
           <Label htmlFor="lead-event-date">תאריך האירוע</Label>
-          <Input id="lead-event-date" type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} />
+          <Input
+            id="lead-event-date"
+            type="date"
+            value={eventDate}
+            onChange={(e) => setEventDate(e.target.value)}
+            className="block min-w-0 max-w-full appearance-none"
+          />
         </div>
-        <div>
+        <div className="min-w-0">
           <Label htmlFor="lead-quantity">כמות משוערת</Label>
           <Input id="lead-quantity" type="number" min="1" inputMode="numeric" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
         </div>

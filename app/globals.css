@@ -480,3 +480,28 @@ html.scroll-motion-ready [data-motion='signature'].is-visible .motion-chip-botto
     transition: none !important;
   }
 }
+
+/* Lead form fixes approved by Aharon on 2026-12-28. */
+input[type='date'] {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type='date']::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: right;
+}
+
+.floating-action {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+@media (max-width: 767px) {
+  body.lead-form-in-view .floating-action {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.92);
+  }
+}
