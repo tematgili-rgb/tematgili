@@ -83,7 +83,7 @@ export default async function GalleryStrip() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-primary text-primary font-semibold hover:bg-primary-soft transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-accent bg-accent text-white font-semibold shadow-sm hover:bg-accent/90 transition-colors"
           >
             לכל הגלריה ←
           </Link>

@@ -36,13 +36,17 @@ export async function POST(req: NextRequest) {
 
     if (body.type === 'new_lead') {
       const { subject, html, text } = newLeadEmail(body.data)
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: FROM,
         to: ADMIN_TO,
         subject,
         html,
         text,
       })
+      if (result.error) {
+        console.error('[send-email] resend rejected new_lead', result.error)
+        return NextResponse.json({ ok: false, error: 'send failed' }, { status: 502 })
+      }
       return NextResponse.json({ ok: true })
     }
 
@@ -54,13 +58,17 @@ export async function POST(req: NextRequest) {
         )
       }
       const { subject, html, text } = leadConfirmationEmail(body.data.name)
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: FROM,
         to: body.data.email,
         subject,
         html,
         text,
       })
+      if (result.error) {
+        console.error('[send-email] resend rejected lead_confirmation', result.error)
+        return NextResponse.json({ ok: false, error: 'send failed' }, { status: 502 })
+      }
       return NextResponse.json({ ok: true })
     }
 

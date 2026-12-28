@@ -85,45 +85,45 @@ export async function POST(req: NextRequest) {
 
     const leadId = await saveLead(lead)
 
-    // Fire-and-forget: notify admin via /api/send-email
+    // Notify admin before responding so serverless execution cannot drop it.
     const origin = req.nextUrl.origin
-    const fireForget = async () => {
+    try {
+      const emailRes = await fetch(`${origin}/api/send-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'new_lead',
+          data: {
+            name: lead.name,
+            phone: lead.phone,
+            email: lead.email,
+            message: lead.message,
+            source: lead.source,
+            productInterest: lead.productInterest,
+            eventType: lead.eventType,
+            eventDate: lead.eventDate,
+            quantity: lead.quantity,
+          },
+        }),
+      })
+      if (!emailRes.ok) {
+        console.error('[create-lead] send-email returned', emailRes.status)
+      }
+    } catch (err) {
+      console.error('[create-lead] send-email failed', err)
+    }
+
+    if (process.env.WEBHOOK_URL) {
       try {
-        await fetch(`${origin}/api/send-email`, {
+        await fetch(`${origin}/api/lead-webhook`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'new_lead',
-            data: {
-              name: lead.name,
-              phone: lead.phone,
-              email: lead.email,
-              message: lead.message,
-              source: lead.source,
-              productInterest: lead.productInterest,
-              eventType: lead.eventType,
-              eventDate: lead.eventDate,
-              quantity: lead.quantity,
-            },
-          }),
+          body: JSON.stringify({ id: leadId, ...lead, createdAt: new Date().toISOString() }),
         })
       } catch (err) {
-        console.error('[create-lead] send-email failed', err)
-      }
-
-      if (process.env.WEBHOOK_URL) {
-        try {
-          await fetch(`${origin}/api/lead-webhook`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: leadId, ...lead, createdAt: new Date().toISOString() }),
-          })
-        } catch (err) {
-          console.error('[create-lead] webhook failed', err)
-        }
+        console.error('[create-lead] webhook failed', err)
       }
     }
-    void fireForget()
 
     return NextResponse.json({ success: true, id: leadId })
   } catch (err) {
