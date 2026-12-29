@@ -497,6 +497,15 @@ export async function getActiveProducts(): Promise<Product[]> {
   return [...mapped, ...missing].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
 }
 
+// Admin list: Firestore products plus code-only extras, so the admin
+// products page shows the same catalog visitors see.
+export async function getAllProductsAdmin(): Promise<Product[]> {
+  const products = await getAllDocuments<Product>(COLLECTIONS.products)
+  const mapped = products.map(applyProductOverrides)
+  const missing = EXTRA_PRODUCTS.filter((extra) => !mapped.some((p) => p.slug === extra.slug))
+  return [...mapped, ...missing].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+}
+
 export async function getFeaturedProducts(): Promise<Product[]> {
   const products = await getActiveProducts()
   return products.filter((p) => p.isFeatured)

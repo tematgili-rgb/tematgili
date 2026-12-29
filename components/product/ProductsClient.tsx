@@ -8,7 +8,7 @@ import ProductFiltersBar from '@/components/product/ProductFiltersBar'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import PriceNote from '@/components/common/PriceNote'
 import { PRODUCT_CATEGORIES } from '@/lib/constants'
-import { getActiveProducts, getAllDocuments, updateDocument, deleteDocument } from '@/lib/db'
+import { getActiveProducts, getAllProductsAdmin, updateDocument, deleteDocument } from '@/lib/db'
 import { useAuth } from '@/hooks/useAuth'
 import type { Product, ProductCategoryId } from '@/lib/types'
 
@@ -27,7 +27,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
     setLoading(true)
     if (!isAdmin && initialProducts.length > 0) { setLoading(false); return }
     const fetcher = isAdmin
-      ? getAllDocuments<Product>('products')
+      ? getAllProductsAdmin()
       : getActiveProducts()
     fetcher
       .then((list) => {
