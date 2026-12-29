@@ -482,7 +482,25 @@ const PJ_MASK_PACKAGE: Product = {
   createdAt: new Date(),
 }
 
-const EXTRA_PRODUCTS: Product[] = [NIGHT_LAMP, PJ_MASK_PACKAGE]
+const CHOCOLATE_SUITCASE: Product = {
+  id: 'chocolate-suitcase', slug: 'chocolate-suitcase', category: 'gift-box',
+  name: 'מזוודת שוקולד בעיצוב אישי',
+  shortDescription: 'מזוודה עם 48 שוקולדים עטופים (24 מארזים) — 300 ש״ח. ניתן לעשות 24 שוקולדים — 270 ש״ח. הכול כלול במחיר, לא כולל משלוח.',
+  longDescription: '',
+  startingPrice: 300, packagePrice: 300, minQuantity: 1,
+  mainImageUrl: '/gallery/chocolate-suitcase.jpg',
+  galleryUrls: ['/gallery/chocolate-suitcase.jpg'],
+  features: [
+    'מזוודה עם 48 שוקולדים עטופים (24 מארזים) — 300 ש״ח',
+    'ניתן לעשות 24 שוקולדים — 270 ש״ח',
+    CHARACTER_DESIGN_FEATURE,
+    'הזמנה שבועיים מראש לפחות',
+  ],
+  occasions: ['birthday', 'school', 'business', 'holidays', 'wedding'], isActive: true, isFeatured: false, sortOrder: 26,
+  createdAt: new Date(),
+}
+
+const EXTRA_PRODUCTS: Product[] = [NIGHT_LAMP, PJ_MASK_PACKAGE, CHOCOLATE_SUITCASE]
 
 export async function getActiveProducts(): Promise<Product[]> {
   const products = await withRestFallback<Product>(COLLECTIONS.products, () =>
