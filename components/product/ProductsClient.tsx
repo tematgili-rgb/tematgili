@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs'
 import ProductCard from '@/components/product/ProductCard'
 import ProductFiltersBar from '@/components/product/ProductFiltersBar'
 import LeadFormInline from '@/components/forms/LeadFormInline'
+import PriceNote from '@/components/common/PriceNote'
 import { PRODUCT_CATEGORIES } from '@/lib/constants'
 import { getActiveProducts, getAllDocuments, updateDocument, deleteDocument } from '@/lib/db'
 import { useAuth } from '@/hooks/useAuth'
@@ -149,6 +150,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
             </p>
           </div>
         )}
+        <PriceNote className="mt-6 text-center" />
       </section>
 
       <section className="bg-primary-soft py-16">

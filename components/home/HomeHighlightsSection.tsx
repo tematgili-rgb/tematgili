@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import PriceNote from '@/components/common/PriceNote'
 
 const paths = [
   { title: 'ימי הולדת', text: 'חבילות ומוצרים בעיצוב אישי, בלי מינימום הזמנה.', image: '/gallery/gallery-08.jpg', href: '/birthday-branded-packages' },
@@ -38,6 +39,7 @@ export default function HomeHighlightsSection() {
               </Link>
             ))}
           </div>
+          <PriceNote className="mt-4 text-center" />
         </div>
       </div>
     </section>

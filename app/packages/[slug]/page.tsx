@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
 import PhoneButton from '@/components/common/PhoneButton'
+import PriceNote from '@/components/common/PriceNote'
 import { getPackageBySlug, getActiveProducts } from '@/lib/db'
 import type { Product } from '@/lib/types'
 import { PACKAGE_SEO_COPY } from '@/lib/seo-copy'
@@ -127,6 +128,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
               ) : (
                 <WhatsAppButton source="package_page" label="בניית מארז לפי תקציב בוואטסאפ" message={waMessage} className="h-12 text-base" />
               )}
+              {pkg.startingPrice > 0 && <PriceNote className="mt-2" />}
             </div>
 
             {pkg.includedItems?.length ? (

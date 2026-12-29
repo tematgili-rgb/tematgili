@@ -8,6 +8,7 @@ import ContactCTABox from '@/components/product/ContactCTABox'
 import ProductShareButtons from '@/components/product/ProductShareButtons'
 import CategoryPill from '@/components/product/CategoryPill'
 import LeadFormInline from '@/components/forms/LeadFormInline'
+import PriceNote from '@/components/common/PriceNote'
 import { getProductBySlug, getApprovedReviewsByCategory } from '@/lib/db'
 import { PRODUCT_SEO_COPY } from '@/lib/seo-copy'
 import { googleProductCategory, merchantOfferPolicies } from '@/lib/product-schema'
@@ -139,6 +140,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 </span>
               )}
               <span className="text-sm text-text-dark/60">• בלי מינימום הזמנה</span>
+              <PriceNote className="w-full" />
             </div>
 
             {product.features?.length > 0 && (

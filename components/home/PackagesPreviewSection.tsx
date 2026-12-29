@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getActivePackages } from '@/lib/db'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
+import PriceNote from '@/components/common/PriceNote'
 import type { Package } from '@/lib/types'
 
 export default async function PackagesPreviewSection() {
@@ -69,6 +70,8 @@ export default async function PackagesPreviewSection() {
             </div>
           ))}
         </div>
+
+        <PriceNote className="mt-6 text-center" />
 
         <div className="text-center mt-10">
           <Button asChild size="lg" className="bg-accent text-white hover:bg-accent/90">

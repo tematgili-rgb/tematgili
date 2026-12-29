@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import GalleryClient from '@/components/gallery/GalleryClient'
+import PriceNote from '@/components/common/PriceNote'
 
 export default function SeoLanding({ title, intro, image, bullets, links, gallery, galleryTitle, gallerySubtitle }: {
   title: string
@@ -21,6 +22,7 @@ export default function SeoLanding({ title, intro, image, bullets, links, galler
           <ul className="mt-6 space-y-3 text-text-dark/85">
             {bullets.map((b) => <li key={b}>✓ {b}</li>)}
           </ul>
+          {bullets.some((b) => b.includes('ש״ח')) && <PriceNote className="mt-4" />}
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="https://wa.me/972524796726" target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-[#25D366] text-white font-bold px-5 py-3">דברו איתנו בוואטסאפ</a>
             {links.map((l) => <Link key={l.href} href={l.href} className="rounded-2xl border-2 border-primary px-5 py-3 font-bold text-text-dark">{l.label}</Link>)}

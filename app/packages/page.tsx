@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs'
 import { Button } from '@/components/ui/button'
 import LeadFormInline from '@/components/forms/LeadFormInline'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
+import PriceNote from '@/components/common/PriceNote'
 import { getActivePackages } from '@/lib/db'
 import type { Package } from '@/lib/types'
 
@@ -94,6 +95,7 @@ export default async function PackagesPage() {
             </p>
           </div>
         )}
+        <PriceNote className="mt-6 text-center" />
       </section>
 
       <section className="bg-primary-soft py-16">
