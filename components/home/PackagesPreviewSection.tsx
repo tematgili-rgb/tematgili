@@ -4,7 +4,6 @@ import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getActivePackages } from '@/lib/db'
 import WhatsAppButton from '@/components/common/WhatsAppButton'
-import PriceNote from '@/components/common/PriceNote'
 import type { Package } from '@/lib/types'
 
 export default async function PackagesPreviewSection() {
@@ -49,9 +48,6 @@ export default async function PackagesPreviewSection() {
               )}
               <div className="p-6 flex flex-col gap-4 flex-1">
                 <h3 className="text-xl font-bold text-text-dark">{pkg.name}</h3>
-                {pkg.startingPrice > 0 && (
-                  <p className="text-2xl font-black text-accent">{pkg.startingPrice} ש״ח</p>
-                )}
                 {(pkg.startingPrice > 0 ? (pkg.includedItems?.length || pkg.includedProducts?.length || 0) > 0 : true) && (
                   <p className="text-sm text-text-dark/70 flex items-center gap-2 flex-1">
                     <Check className="h-4 w-4 text-accent shrink-0" />
@@ -70,8 +66,6 @@ export default async function PackagesPreviewSection() {
             </div>
           ))}
         </div>
-
-        <PriceNote className="mt-6 text-center" />
 
         <div className="text-center mt-10">
           <Button asChild size="lg" className="bg-accent text-white hover:bg-accent/90">
