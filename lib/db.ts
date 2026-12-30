@@ -501,7 +501,7 @@ const CHOCOLATE_SUITCASE: Product = {
 }
 
 const WINTER_BOX: Product = {
-  id: 'winter-box', slug: 'winter-box', category: 'gift-box',
+  id: 'winter-box', slug: 'winter-box', category: 'employee-gifts',
   name: 'מארז חורף',
   shortDescription: 'המארזי חורף המושלמים שלנו 🌧️',
   longDescription: '',

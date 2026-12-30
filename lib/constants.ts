@@ -4,6 +4,7 @@ export const PRODUCT_CATEGORIES = [
   { id: 'popcorn-box',   name: 'קופסאות פופקורן', icon: '🍿', color: 'bg-primary-soft border-accent' },
   { id: 'party-hat',     name: 'כובעי מסיבה',     icon: '🎉', color: 'bg-cream border-primary' },
   { id: 'gift-box',      name: 'קופסאות מתנה',    icon: '🎁', color: 'bg-primary-soft border-twine' },
+  { id: 'employee-gifts', name: 'מתנות לעובדים',   icon: '💼', color: 'bg-primary-soft border-primary' },
   { id: 'bottle-label',  name: 'בקבוקים ממותגים', icon: '🍼', color: 'bg-cream border-accent' },
   { id: 'backdrop-sign', name: 'קירות מעוצבים',      icon: '🪧', color: 'bg-primary-soft border-primary' },
 ] as const

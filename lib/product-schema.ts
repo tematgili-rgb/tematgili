@@ -4,6 +4,7 @@ const GOOGLE_PRODUCT_CATEGORIES: Record<string, string> = {
   'popcorn-box': 'Arts & Entertainment > Party & Celebration > Party Supplies',
   'party-hat': 'Arts & Entertainment > Party & Celebration > Party Supplies > Party Hats',
   'gift-box': 'Arts & Entertainment > Party & Celebration > Gift Giving',
+  'employee-gifts': 'Arts & Entertainment > Party & Celebration > Gift Giving',
   'bottle-label': 'Arts & Entertainment > Party & Celebration > Party Supplies',
   'backdrop-sign': 'Arts & Entertainment > Party & Celebration > Party Supplies',
 }
