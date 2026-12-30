@@ -348,7 +348,7 @@ function applyProductOverrides(product: Product): Product {
     const description =
       'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
     result = {
-      ...product,
+      ...result,
       mainImageUrl: '/gallery/branded-can-1.jpg',
       galleryUrls: [
         '/gallery/branded-can-1.jpg',
@@ -365,7 +365,7 @@ function applyProductOverrides(product: Product): Product {
     }
   } else if (product.slug === 'branded-marshmallow-spiral') {
     result = {
-      ...product,
+      ...result,
       mainImageUrl: '/gallery/marshmallow-spiral-hello-kitty.jpg',
       galleryUrls: [
         '/gallery/marshmallow-spiral-hello-kitty.jpg',
@@ -376,21 +376,21 @@ function applyProductOverrides(product: Product): Product {
   } else if (product.slug === 'branded-chocolate') {
     const gallery = product.galleryUrls?.length ? product.galleryUrls : [product.mainImageUrl]
     result = {
-      ...product,
+      ...result,
       galleryUrls: Array.from(new Set([...gallery, '/gallery/branded-chocolate-pink.jpg', '/gallery/branded-chocolate-israel-hayom.jpg', '/gallery/branded-chocolate-makor-rishon.jpg'])),
     }
   } else if (product.slug === 'branded-snack-choice') {
     // Gallery must show the snack itself, not the wafer photo.
-    result = { ...product, galleryUrls: [product.mainImageUrl].filter(Boolean) }
+    result = { ...result, galleryUrls: [product.mainImageUrl].filter(Boolean) }
   } else if (product.slug === 'branded-piggy-bank') {
     result = {
-      ...product,
+      ...result,
       mainImageUrl: '/gallery/branded-piggy-bank-crop.jpg',
       galleryUrls: ['/gallery/branded-piggy-bank-crop.jpg'],
     }
   } else if (product.slug === 'branded-lunch-box') {
     result = {
-      ...product,
+      ...result,
       mainImageUrl: '/gallery/branded-lunch-box.jpg',
       galleryUrls: ['/gallery/branded-lunch-box.jpg', '/gallery/branded-lunch-box-roei.jpg'],
     }
@@ -398,15 +398,15 @@ function applyProductOverrides(product: Product): Product {
     // No real photo exists yet for these products; the stored image shows a
     // different product, so show the clean placeholder until a real photo
     // is uploaded in the admin (then remove the slug from this list).
-    result = { ...product, mainImageUrl: '', galleryUrls: [] }
+    result = { ...result, mainImageUrl: '', galleryUrls: [] }
   } else if (product.slug === 'branded-chocolate-wafer') {
     result = {
-      ...product,
+      ...result,
       galleryUrls: [product.mainImageUrl, '/gallery/branded-wafer-pink-1.jpg', '/gallery/branded-wafer-pink-2.jpg'].filter(Boolean),
     }
   } else if (product.slug === 'branded-popcorn-box') {
     result = {
-      ...product,
+      ...result,
       mainImageUrl: '/gallery/popcorn-box-spiderman.jpg',
       galleryUrls: ['/gallery/popcorn-box-spiderman.jpg'],
     }
