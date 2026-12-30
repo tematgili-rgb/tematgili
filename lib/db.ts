@@ -500,7 +500,25 @@ const CHOCOLATE_SUITCASE: Product = {
   createdAt: new Date(),
 }
 
-const EXTRA_PRODUCTS: Product[] = [NIGHT_LAMP, PJ_MASK_PACKAGE, CHOCOLATE_SUITCASE]
+const WINTER_BOX: Product = {
+  id: 'winter-box', slug: 'winter-box', category: 'gift-box',
+  name: 'מארז חורף',
+  shortDescription: 'המארזי חורף המושלמים שלנו 🌧️',
+  longDescription: '',
+  startingPrice: 0, minQuantity: 1,
+  mainImageUrl: '/gallery/winter-box-1.jpg',
+  galleryUrls: ['/gallery/winter-box-1.jpg', '/gallery/winter-box-2.jpg'],
+  features: [
+    'סט תרמוס עם 3 כוסות 💫',
+    'כרבולית פליז נעימה 💫',
+    'וופל שוקולד ממותג ופחית פיצוחים עשירה 💫',
+    'מארזים בכל תקציב עם אפשרות למיתוג באספקה מהירה לכל הארץ ⭐️',
+  ],
+  occasions: ['business', 'holidays', 'school'], isActive: true, isFeatured: false, sortOrder: 27,
+  createdAt: new Date(),
+}
+
+const EXTRA_PRODUCTS: Product[] = [NIGHT_LAMP, PJ_MASK_PACKAGE, CHOCOLATE_SUITCASE, WINTER_BOX]
 
 export async function getActiveProducts(): Promise<Product[]> {
   const products = await withRestFallback<Product>(COLLECTIONS.products, () =>

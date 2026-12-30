@@ -71,14 +71,18 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
     ),
     category: googleProductCategory(product.category),
     brand: { '@type': 'Brand', name: 'תמתגילי' },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'ILS',
-      price: product.pricePerUnit || product.startingPrice,
-      availability: 'https://schema.org/InStock',
-      url: productUrl,
-      ...merchantOfferPolicies(),
-    },
+    ...((product.pricePerUnit || product.startingPrice) > 0
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'ILS',
+            price: product.pricePerUnit || product.startingPrice,
+            availability: 'https://schema.org/InStock',
+            url: productUrl,
+            ...merchantOfferPolicies(),
+          },
+        }
+      : {}),
   }
 
   return (
@@ -134,12 +138,16 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                   ₪{product.packagePrice}
                   {product.packageQuantity ? ` ל-${product.packageQuantity} יח׳` : ' לחבילה'}
                 </span>
-              ) : (
+              ) : product.startingPrice > 0 ? (
                 <span className="text-3xl font-black text-accent">
                   ₪{product.startingPrice}
                 </span>
+              ) : (
+                <span className="text-3xl font-black text-accent">לפי תקציב בוואטסאפ</span>
               )}
-              <span className="text-sm text-text-dark/60">• בלי מינימום הזמנה</span>
+              {product.startingPrice > 0 && (
+                <span className="text-sm text-text-dark/60">• בלי מינימום הזמנה</span>
+              )}
               <PriceNote className="w-full" />
             </div>
 
