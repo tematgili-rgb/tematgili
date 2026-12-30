@@ -336,7 +336,6 @@ const PRODUCT_OCCASIONS: Record<string, string[]> = {
 const EXTRA_CATEGORY_ASSIGNMENTS: Record<string, string[]> = {
   'branded-chocolate': ['employee-gifts'],
   'branded-can-fillings': ['employee-gifts'],
-  'chocolate-suitcase': ['employee-gifts'],
 }
 
 function applyProductOverrides(product: Product): Product {
@@ -495,7 +494,7 @@ const PJ_MASK_PACKAGE: Product = {
 }
 
 const CHOCOLATE_SUITCASE: Product = {
-  id: 'chocolate-suitcase', slug: 'chocolate-suitcase', category: 'gift-box', categories: ['employee-gifts'],
+  id: 'chocolate-suitcase', slug: 'chocolate-suitcase', category: 'gift-box',
   name: 'מזוודת שוקולד בעיצוב אישי',
   shortDescription: 'מזוודה עם 48 שוקולדים עטופים (24 מארזים) — 300 ש״ח. ניתן לעשות 24 שוקולדים — 270 ש״ח. הכול כלול במחיר, לא כולל משלוח.',
   longDescription: '',
