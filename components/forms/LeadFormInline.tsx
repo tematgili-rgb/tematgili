@@ -156,6 +156,7 @@ export default function LeadFormInline({ source, productInterest, className, onS
           <Input
             id="lead-event-date"
             type="date"
+            lang="he-IL"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
             className="block min-w-0 max-w-full appearance-none"

@@ -128,7 +128,7 @@ export default async function PackageDetailPage({ params }: { params: { slug: st
               ) : (
                 <WhatsAppButton source="package_page" label="בניית מארז לפי תקציב בוואטסאפ" message={waMessage} className="h-12 text-base" />
               )}
-              {pkg.startingPrice > 0 && <PriceNote className="mt-2" />}
+              <PriceNote className="mt-2" />
             </div>
 
             {pkg.includedItems?.length ? (

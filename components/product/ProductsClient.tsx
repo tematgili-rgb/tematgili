@@ -124,8 +124,10 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-[3/4] bg-primary-soft/50 rounded-2xl animate-pulse"
-              />
+                className="aspect-[3/4] bg-primary-soft/50 rounded-2xl animate-pulse flex items-center justify-center text-4xl"
+              >
+                🎁
+              </div>
             ))}
           </div>
         ) : filtered.length > 0 ? (

@@ -629,6 +629,7 @@ export async function getImagesByCategory(
 const PACKAGE_OVERRIDES: Record<string, Partial<Package>> = {
   // Budget boxes are built per budget, not a fixed set of products.
   'employee-gifts': {
+    name: 'מארזי מתנות לעובדים',
     includedProducts: [],
     includedItems: [
       'בניית מארז לפי תקציב וכמות',
