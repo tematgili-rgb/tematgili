@@ -41,6 +41,7 @@ export default function ProductForm({ initial, productId }: Props) {
     initial?.category ?? 'coloring-book'
   )
   const [categories, setCategories] = useState<MergedCategory[]>([])
+  const [extraCategories, setExtraCategories] = useState<string[]>(initial?.categories ?? [])
   const [shortDescription, setShortDescription] = useState(initial?.shortDescription ?? '')
   const [longDescription, setLongDescription] = useState(initial?.longDescription ?? '')
   const [pricePerUnit, setPricePerUnit] = useState<number | ''>(
@@ -152,6 +153,7 @@ export default function ProductForm({ initial, productId }: Props) {
         name: name.trim(),
         slug: slug.trim(),
         category,
+        categories: extraCategories.filter((c) => c !== category),
         shortDescription: shortDescription.trim(),
         longDescription: longDescription.trim(),
         startingPrice,
@@ -244,6 +246,31 @@ export default function ProductForm({ initial, productId }: Props) {
               </option>
             ))}
           </select>
+          <p className="text-sm text-text-dark/70 mt-3 mb-2">קטגוריות נוספות (אפשר לסמן כמה):</p>
+          <div className="flex flex-wrap gap-2">
+            {categories
+              .filter((c) => c.slug !== category)
+              .map((c) => {
+                const checked = extraCategories.includes(c.slug)
+                return (
+                  <label
+                    key={c.slug}
+                    className={`inline-flex items-center gap-1.5 rounded-2xl border-2 px-3 py-1.5 text-sm cursor-pointer ${checked ? 'border-primary bg-primary-soft font-bold' : 'border-gray-200 bg-white'}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) =>
+                        setExtraCategories((prev) =>
+                          e.target.checked ? [...prev, c.slug] : prev.filter((x) => x !== c.slug)
+                        )
+                      }
+                    />
+                    {c.icon} {c.name}
+                  </label>
+                )
+              })}
+          </div>
         </div>
 
         <div>

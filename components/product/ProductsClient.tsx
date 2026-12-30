@@ -48,7 +48,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
-      if (selectedCategory && p.category !== (selectedCategory as ProductCategoryId)) return false
+      if (selectedCategory && p.category !== selectedCategory && !(p.categories || []).includes(selectedCategory)) return false
       if (selectedEvent && !(p.occasions || []).includes(selectedEvent)) return false
       return true
     })
@@ -104,7 +104,7 @@ export default function ProductsClient({ initialProducts = [] }: { initialProduc
 
         <div className="mb-8">
           <ProductFiltersBar
-            categories={PRODUCT_CATEGORIES.filter((c) => products.some((p) => p.category === c.id)).map((c) => ({ id: c.id, name: c.name, icon: c.icon }))}
+            categories={PRODUCT_CATEGORIES.filter((c) => products.some((p) => p.category === c.id || (p.categories || []).includes(c.id))).map((c) => ({ id: c.id, name: c.name, icon: c.icon }))}
             selectedCategory={selectedCategory}
             onCategoryChange={(v) => updateParam('category', v)}
           />

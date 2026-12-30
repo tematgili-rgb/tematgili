@@ -110,7 +110,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
           <div className="space-y-6">
             <div className="space-y-3">
-              <CategoryPill category={product.category} />
+              <CategoryPill category={product.category} categories={product.categories} />
               <h1 className="text-3xl md:text-4xl font-black text-text-dark leading-tight">
                 {product.name}
               </h1>

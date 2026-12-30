@@ -331,8 +331,20 @@ const PRODUCT_OCCASIONS: Record<string, string[]> = {
   'branded-lollipop': ['birthday', 'baby', 'school', 'wedding'],
 }
 
+// Products that also belong to another category (e.g. branded chocolate
+// is sold both privately and as an employee gift).
+const EXTRA_CATEGORY_ASSIGNMENTS: Record<string, string[]> = {
+  'branded-chocolate': ['employee-gifts'],
+  'branded-can-fillings': ['employee-gifts'],
+  'chocolate-suitcase': ['employee-gifts'],
+}
+
 function applyProductOverrides(product: Product): Product {
   let result = product
+  const extraCats = EXTRA_CATEGORY_ASSIGNMENTS[product.slug]
+  if (extraCats?.length) {
+    result = { ...result, categories: Array.from(new Set([...(result.categories || []), ...extraCats])) }
+  }
   if (product.slug === 'branded-can-fillings') {
     const description =
       'פחית במגוון מילויים לבחירה: שוקולד / פיצוחים / פירות יבשים / חליטות תה ועוד, כולל עיצוב אישי ומילוי לבחירה, למעט פקאן (תוספת). הכול כלול במחיר, לא כולל משלוח.'
@@ -483,7 +495,7 @@ const PJ_MASK_PACKAGE: Product = {
 }
 
 const CHOCOLATE_SUITCASE: Product = {
-  id: 'chocolate-suitcase', slug: 'chocolate-suitcase', category: 'gift-box',
+  id: 'chocolate-suitcase', slug: 'chocolate-suitcase', category: 'gift-box', categories: ['employee-gifts'],
   name: 'מזוודת שוקולד בעיצוב אישי',
   shortDescription: 'מזוודה עם 48 שוקולדים עטופים (24 מארזים) — 300 ש״ח. ניתן לעשות 24 שוקולדים — 270 ש״ח. הכול כלול במחיר, לא כולל משלוח.',
   longDescription: '',

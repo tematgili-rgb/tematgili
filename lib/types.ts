@@ -7,6 +7,7 @@ export interface Product {
   id: string
   slug: string
   category: ProductCategoryId
+  categories?: ProductCategoryId[] // additional categories beyond the primary one
   name: string
   shortDescription: string
   longDescription: string
