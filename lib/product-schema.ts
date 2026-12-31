@@ -31,8 +31,13 @@ export function merchantOfferPolicies() {
         '@type': 'DefinedRegion',
         addressCountry: 'IL',
       },
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: 50,
+        currency: 'ILS',
+      },
       description:
-        'משלוח לכל הארץ. יש להזמין לפחות שבועיים לפני האירוע. המחיר אינו כולל משלוח.',
+        'משלוח לכל הארץ בעלות קבועה של 50 ש״ח. במשלוח גדול או חריג, עלות המשלוח תתומחר בנפרד ותאושר מראש בהצעת המחיר. יש להזמין לפחות שבועיים לפני האירוע.',
     },
   }
 }
