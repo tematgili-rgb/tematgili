@@ -23,7 +23,7 @@ export default function HomeHighlightsSection() {
           <div className="grid md:grid-cols-3 gap-5 mt-7">
             {paths.map((p) => (
               <Link key={p.title} href={p.href} className="rounded-3xl overflow-hidden border-2 border-primary-soft bg-primary-soft/30 hover:shadow-lg transition-shadow">
-                <div className="relative aspect-[16/9]"><Image src={p.image} alt={p.title} fill className="object-contain" sizes="(max-width:768px) 100vw, 50vw" /></div>
+                <div className="relative aspect-[16/9]"><Image src={p.image} alt={p.title} fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" /></div>
                 <div className="p-5"><h3 className="text-2xl font-black text-text-dark">{p.title}</h3><p className="text-text-dark/70 mt-1">{p.text}</p></div>
               </Link>
             ))}
@@ -34,7 +34,7 @@ export default function HomeHighlightsSection() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
             {favorites.map((p) => (
               <Link key={p.title} href={p.href} className="rounded-3xl overflow-hidden border border-primary-soft bg-white hover:shadow-lg transition-shadow">
-                <div className="relative aspect-square"><Image src={p.image} alt={p.title} fill className="object-contain" sizes="(max-width:768px) 50vw, 25vw" /></div>
+                <div className="relative aspect-square"><Image src={p.image} alt={p.title} fill className="object-cover" sizes="(max-width:768px) 50vw, 25vw" /></div>
                 <div className="p-4"><h3 className="font-bold text-text-dark">{p.title}</h3><p className="text-accent font-bold">{p.price}</p></div>
               </Link>
             ))}
@@ -57,7 +57,7 @@ export function HomeHighlightsBottom() {
               src="/gallery/branded-chocolate.jpg"
               alt="שוקולד עלית ממותג בעיצוב אישי"
               fill
-              className="object-contain"
+              className="object-cover"
               sizes="(max-width: 768px) 190px, 260px"
             />
           </div>
