@@ -42,39 +42,17 @@ export default function HomePage() {
       <ConfettiBalloons />
       <ScrollMotion />
       <div className="flex flex-col">
-        <div className="order-1">
-          <HeroSection />
-        </div>
-        <div className="order-7" data-scroll-reveal data-motion="events">
-          <EventTypesSection />
-        </div>
-        <div className="order-6" data-scroll-reveal data-motion="products">
-          <ProductsShowcase />
-        </div>
-        <div className="order-8" data-scroll-reveal data-motion="packages">
-          <PackagesPreviewSection />
-        </div>
-        <div className="order-2">
-          <HomeHighlightsSection />
-        </div>
-        <div className="order-5" data-scroll-reveal data-motion="gallery">
-          <GalleryStrip />
-        </div>
-        <div className="order-3">
-          <ClientsStrip />
-        </div>
-        <div className="order-4">
-          <HomeHighlightsBottom />
-        </div>
-        <div className="order-9" data-scroll-reveal data-motion="testimonials">
-          <TestimonialsSection />
-        </div>
-        <div className="order-10" data-scroll-reveal data-motion="contact">
-          <ContactFormSection />
-        </div>
-        <div className="order-11" data-scroll-reveal data-motion="final">
-          <FinalCTASection />
-        </div>
+        <div><HeroSection /></div>
+        <div><HomeHighlightsSection /></div>
+        <div><ClientsStrip /></div>
+        <div><HomeHighlightsBottom /></div>
+        <div data-scroll-reveal data-motion="gallery"><GalleryStrip /></div>
+        <div data-scroll-reveal data-motion="products"><ProductsShowcase /></div>
+        <div data-scroll-reveal data-motion="events"><EventTypesSection /></div>
+        <div data-scroll-reveal data-motion="packages"><PackagesPreviewSection /></div>
+        <div data-scroll-reveal data-motion="testimonials"><TestimonialsSection /></div>
+        <div data-scroll-reveal data-motion="contact"><ContactFormSection /></div>
+        <div data-scroll-reveal data-motion="final"><FinalCTASection /></div>
       </div>
     </>
   )
