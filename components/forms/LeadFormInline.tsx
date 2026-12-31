@@ -155,7 +155,10 @@ export default function LeadFormInline({ source, productInterest, className, onS
           <Label htmlFor="lead-event-date">תאריך האירוע</Label>
           <Input
             id="lead-event-date"
-            type="date"
+            type="text"
+            placeholder="dd/mm/yyyy"
+            onFocus={(e) => { e.currentTarget.type = 'date' }}
+            onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = 'text' }}
             lang="he-IL"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
