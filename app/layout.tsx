@@ -57,7 +57,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'תמתגילי',
-    alternateName: 'tematgili',
+    alternateName: ['tematgili', 'תמת גילי', 'טמטגילי', 'תמטגילי'],
     url: SITE_URL,
     inLanguage: 'he-IL',
   },
@@ -65,6 +65,7 @@ const jsonLd = [
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'תמתגילי',
+  alternateName: ['tematgili', 'תמת גילי', 'טמטגילי', 'תמטגילי'],
   description:
     'מוצרי מיתוג מודפסים בהתאמה אישית לאירועים ומתנות',
   areaServed: 'IL',
